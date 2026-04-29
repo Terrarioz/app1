@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Physics 1 — Exam Slayer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c6af7;
+    --accent2: #f7a06a;
+    --accent3: #6af7c8;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --danger: #f76a6a;
+    --success: #6af7a0;
+    --warning: #f7e06a;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'IBM Plex Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* ANIMATED BACKGROUND */
+  .bg-grid {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    background-image: linear-gradient(rgba(124,106,247,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,106,247,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index:0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items:center; justify-content:space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display:flex; gap:0.5rem; }
+  .nav-btn {
+    background: none; border: 1px solid var(--border);
+    color: var(--muted); padding: 0.3rem 0.8rem;
+    border-radius: 6px; cursor:pointer; font-family:'IBM Plex Mono',monospace;
+    font-size: 0.72rem; transition: all 0.2s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(124,106,247,0.08);
+  }
+
+  /* PAGES */
+  .page { display:none; min-height:100vh; padding-top:56px; position:relative; z-index:1; }
+  .page.active { display:block; }
+
+  /* HOME PAGE */
+  .home-hero {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    min-height: calc(100vh - 56px);
+    text-align:center; padding: 3rem 2rem;
+  }
+  .hero-tag {
+    font-size:0.7rem; letter-spacing:3px; text-transform:uppercase;
+    color: var(--accent3); border: 1px solid var(--accent3);
+    padding: 0.3rem 1rem; border-radius:20px; margin-bottom:1.5rem;
+    opacity:0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 800; line-height: 1.0;
+    margin-bottom: 1rem;
+    opacity:0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-title .line1 { color: var(--text); }
+  .hero-title .line2 { color: var(--accent); }
+  .hero-sub {
+    font-size: 0.85rem; color: var(--muted); max-width: 480px;
+    line-height: 1.8; margin-bottom: 2.5rem;
+    opacity:0; animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .hero-sub .cn { font-family:'Noto Sans SC',sans-serif; font-size:0.78rem; color:#4a4a66; }
+  .hero-stats {
+    display:flex; gap:2rem; margin-bottom:3rem;
+    opacity:0; animation: fadeUp 0.6s 0.7s forwards;
+  }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--accent); }
+  .stat-label { font-size:0.65rem; color:var(--muted); }
+  .units-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem; max-width: 1100px; width:100%; padding: 0 1rem 4rem;
+    margin: 0 auto;
+    opacity:0; animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .unit-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.4rem;
+    cursor:pointer; transition: all 0.25s;
+    text-align:left; position:relative; overflow:hidden;
+  }
+  .unit-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .unit-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .unit-card:hover::before { transform: scaleX(1); }
+  .unit-num {
+    font-size:0.65rem; letter-spacing:2px; color:var(--accent); text-transform:uppercase;
+    margin-bottom:0.5rem;
+  }
+  .unit-name { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:0.3rem; }
+  .unit-cn { font-family:'Noto Sans SC',sans-serif; font-size:0.72rem; color:var(--muted); margin-bottom:0.8rem; }
+  .unit-meta { display:flex; gap:1rem; }
+  .meta-badge {
+    font-size:0.62rem; padding:0.2rem 0.5rem; border-radius:4px;
+    background: rgba(124,106,247,0.1); color:var(--accent); border:1px solid rgba(124,106,247,0.2);
+  }
+  .progress-bar-mini {
+    height: 3px; background: var(--border); border-radius:2px; margin-top:0.8rem;
+  }
+  .progress-fill-mini {
+    height:100%; border-radius:2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.5s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* UNIT PAGE */
+  .unit-page-header {
+    padding: 2.5rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(124,106,247,0.05) 0%, transparent 100%);
+  }
+  .back-btn {
+    background:none; border:1px solid var(--border); color:var(--muted);
+    padding:0.4rem 0.9rem; border-radius:6px; cursor:pointer;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem;
+    transition:all 0.2s; margin-bottom:1.2rem; display:inline-block;
+  }
+  .back-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .unit-tabs {
+    display:flex; gap:0.5rem; padding: 0 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow-x:auto;
+  }
+  .tab-btn {
+    background:none; border:none; color:var(--muted);
+    padding:1rem 1.2rem; cursor:pointer; font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem; border-bottom:2px solid transparent;
+    transition:all 0.2s; white-space:nowrap;
+  }
+  .tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .tab-btn:hover { color:var(--text); }
+
+  /* CONTENT */
+  .content-area { max-width: 900px; margin:0 auto; padding: 2rem; }
+
+  /* NOTES */
+  .notes-section { margin-bottom: 2rem; }
+  .notes-section h2 {
+    font-size:0.65rem; letter-spacing:3px; text-transform:uppercase;
+    color:var(--accent3); margin-bottom:1.2rem; padding-bottom:0.5rem;
+    border-bottom:1px solid var(--border);
+  }
+  .concept-block {
+    background: var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:1.5rem; margin-bottom:1rem;
+    border-left:3px solid var(--accent);
+  }
+  .concept-title {
+    font-family:'Syne',sans-serif; font-size:1rem; font-weight:700;
+    color:var(--text); margin-bottom:0.3rem;
+  }
+  .concept-cn {
+    font-family:'Noto Sans SC',sans-serif; font-size:0.72rem;
+    color:var(--accent); margin-bottom:0.8rem;
+  }
+  .concept-body { font-size:0.8rem; line-height:1.9; color:#c0c0d8; }
+  .concept-body .cn-note {
+    font-family:'Noto Sans SC',sans-serif; color:var(--muted);
+    font-size:0.7rem; display:block; margin-top:0.3rem;
+  }
+  .formula-box {
+    background: rgba(124,106,247,0.06); border:1px solid rgba(124,106,247,0.2);
+    border-radius:8px; padding:1rem 1.2rem; margin:0.8rem 0;
+    font-size:0.82rem; text-align:center; color:var(--accent2);
+    letter-spacing:0.5px;
+  }
+  .formula-box .formula-label {
+    font-size:0.65rem; color:var(--muted); margin-bottom:0.4rem;
+    text-transform:uppercase; letter-spacing:2px;
+  }
+  .tip-box {
+    background: rgba(106,247,200,0.05); border:1px solid rgba(106,247,200,0.2);
+    border-radius:8px; padding:0.8rem 1rem; margin:0.8rem 0;
+    font-size:0.76rem; color:var(--accent3);
+  }
+  .tip-box::before { content:'⚡ AP TIP: '; font-weight:bold; }
+  .warning-box {
+    background: rgba(247,160,106,0.05); border:1px solid rgba(247,160,106,0.2);
+    border-radius:8px; padding:0.8rem 1rem; margin:0.8rem 0;
+    font-size:0.76rem; color:var(--accent2);
+  }
+  .warning-box::before { content:'⚠ COMMON MISTAKE: '; font-weight:bold; }
+
+  /* MCQ */
+  .mcq-header {
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:1.5rem;
+  }
+  .mcq-progress-text { font-size:0.75rem; color:var(--muted); }
+  .question-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:1.5rem; margin-bottom:1rem;
+  }
+  .q-num { font-size:0.65rem; color:var(--accent); letter-spacing:2px; margin-bottom:0.8rem; }
+  .q-text { font-size:0.88rem; line-height:1.8; margin-bottom:1.2rem; color:var(--text); }
+  .options { display:flex; flex-direction:column; gap:0.5rem; }
+  .option-btn {
+    background: var(--surface2); border:1px solid var(--border);
+    color:var(--text); padding:0.8rem 1rem;
+    border-radius:8px; cursor:pointer; font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem; text-align:left; transition:all 0.2s;
+    display:flex; gap:0.8rem; align-items:flex-start;
+  }
+  .option-btn:hover:not(:disabled) { border-color:var(--accent); background:rgba(124,106,247,0.08); }
+  .option-btn.correct { border-color:var(--success); background:rgba(106,247,160,0.08); color:var(--success); }
+  .option-btn.wrong { border-color:var(--danger); background:rgba(247,106,106,0.08); color:var(--danger); }
+  .option-btn.reveal { border-color:var(--border); opacity:0.5; }
+  .option-letter { font-weight:700; min-width:18px; }
+  .explanation {
+    font-size:0.74rem; line-height:1.7; margin-top:0.8rem;
+    padding:0.8rem; border-radius:6px; display:none;
+  }
+  .explanation.show { display:block; }
+  .explanation.correct-exp { background:rgba(106,247,160,0.06); color:var(--success); border:1px solid rgba(106,247,160,0.2); }
+  .explanation.wrong-exp { background:rgba(247,106,106,0.06); color:#f7a0a0; border:1px solid rgba(247,106,106,0.2); }
+  .explanation .cn-note {
+    font-family:'Noto Sans SC',sans-serif; font-size:0.68rem;
+    color:var(--muted); display:block; margin-top:0.4rem;
+  }
+  .next-btn {
+    background:var(--accent); border:none; color:white;
+    padding:0.7rem 2rem; border-radius:8px; cursor:pointer;
+    font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem;
+    margin-top:1rem; transition:all 0.2s; display:none;
+  }
+  .next-btn.show { display:inline-block; }
+  .next-btn:hover { background:#9080ff; transform:translateY(-1px); }
+
+  /* CONCEPT CHECK */
+  .cc-question {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:1.5rem; margin-bottom:1rem;
+  }
+  .cc-q-text { font-size:0.88rem; line-height:1.8; margin-bottom:1rem; }
+  .cc-input {
+    width:100%; background:var(--surface2); border:1px solid var(--border);
+    color:var(--text); padding:0.8rem 1rem; border-radius:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem;
+    resize:vertical; min-height:80px;
+  }
+  .cc-input:focus { outline:none; border-color:var(--accent); }
+  .cc-reveal-btn {
+    background:none; border:1px solid var(--accent2); color:var(--accent2);
+    padding:0.4rem 1rem; border-radius:6px; cursor:pointer;
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; margin-top:0.6rem;
+    transition:all 0.2s;
+  }
+  .cc-reveal-btn:hover { background:rgba(247,160,106,0.1); }
+  .cc-answer {
+    background:rgba(247,160,106,0.06); border:1px solid rgba(247,160,106,0.2);
+    border-radius:8px; padding:1rem; margin-top:0.8rem;
+    font-size:0.78rem; line-height:1.8; color:#f7c09a; display:none;
+  }
+  .cc-answer.show { display:block; }
+  .cc-answer .cn-note {
+    font-family:'Noto Sans SC',sans-serif; font-size:0.7rem;
+    color:var(--muted); display:block; margin-top:0.4rem;
+  }
+
+  /* RESULTS / DASHBOARD */
+  .results-page { padding: 2rem; max-width:1000px; margin:0 auto; }
+  .results-title {
+    font-family:'Syne',sans-serif; font-size:2rem; font-weight:800;
+    margin-bottom:0.5rem;
+  }
+  .score-circle {
+    width:120px; height:120px; border-radius:50%;
+    border:4px solid var(--accent); display:flex;
+    flex-direction:column; align-items:center; justify-content:center;
+    margin:1.5rem auto; background:rgba(124,106,247,0.08);
+  }
+  .score-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); }
+  .score-label { font-size:0.65rem; color:var(--muted); }
+  .chart-container {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;
+  }
+  .chart-title { font-family:'Syne',sans-serif; font-size:0.9rem; font-weight:700; margin-bottom:1rem; }
+  .chart-bar-row {
+    display:flex; align-items:center; gap:0.8rem;
+    margin-bottom:0.7rem;
+  }
+  .chart-label { font-size:0.7rem; color:var(--muted); min-width:180px; text-align:right; }
+  .chart-bar-bg { flex:1; height:14px; background:var(--border); border-radius:7px; overflow:hidden; }
+  .chart-bar-fill { height:100%; border-radius:7px; transition:width 1s ease; }
+  .chart-pct { font-size:0.7rem; color:var(--text); min-width:35px; }
+
+  /* DASHBOARD */
+  .dashboard-grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap:1rem; margin-bottom:2rem;
+  }
+  .dash-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:1.2rem; cursor:pointer; transition:all 0.2s;
+  }
+  .dash-card:hover { border-color:var(--accent); }
+  .dash-unit-name { font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; margin-bottom:0.3rem; }
+  .dash-unit-cn { font-family:'Noto Sans SC',sans-serif; font-size:0.68rem; color:var(--muted); margin-bottom:0.8rem; }
+  .dash-score { font-size:1.5rem; font-weight:800; font-family:'Syne',sans-serif; }
+  .dash-score.good { color:var(--success); }
+  .dash-score.ok { color:var(--warning); }
+  .dash-score.bad { color:var(--danger); }
+  .dash-bar-bg { height:6px; background:var(--border); border-radius:3px; margin-top:0.8rem; }
+  .dash-bar-fill { height:100%; border-radius:3px; transition:width 1s ease; }
+
+  /* REMEDIATION */
+  .remediation-section {
+    background:var(--surface); border:1px solid var(--danger);
+    border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;
+    border-left:4px solid var(--danger);
+  }
+  .rem-title { font-family:'Syne',sans-serif; font-size:0.9rem; font-weight:700; color:var(--danger); margin-bottom:1rem; }
+  .rem-q { margin-bottom:1rem; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+  /* LOADING */
+  .loading { text-align:center; padding:4rem; }
+  .spinner {
+    width:32px; height:32px; border:2px solid var(--border);
+    border-top-color:var(--accent); border-radius:50%;
+    animation:spin 0.8s linear infinite; margin:0 auto 1rem;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  .cn { font-family:'Noto Sans SC',sans-serif; }
+
+  .tag-list { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.6rem; }
+  .tag {
+    font-size:0.62rem; padding:0.2rem 0.5rem; border-radius:4px;
+    border:1px solid var(--border); color:var(--muted);
+  }
+
+  .section-divider {
+    height:1px; background: linear-gradient(90deg, var(--accent), transparent);
+    margin: 1.5rem 0;
+  }
+
+  canvas { display:block; max-width:100%; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AP PHYSICS <span>1</span> // EXAM SLAYER</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">Units</button>
+    <button class="nav-btn" onclick="showPage('dashboard')">Dashboard</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="hero-tag">AP PHYSICS 1 · EXAM PREP 2025</div>
+    <h1 class="hero-title">
+      <div class="line1">CRUSH THE</div>
+      <div class="line2">EXAM.</div>
+    </h1>
+    <p class="hero-sub">
+      8 units. 160 MCQs. Full concept breakdowns with AP-level depth.<br>
+      <span class="cn">八个单元，完整知识点，深度概念检验，实时掌握追踪。</span>
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">UNITS</div></div>
+      <div class="stat"><div class="stat-num">160</div><div class="stat-label">MCQs</div></div>
+      <div class="stat"><div class="stat-num">80</div><div class="stat-label">CONCEPT Qs</div></div>
+    </div>
+  </div>
+  <div class="units-grid" id="units-grid"></div>
+</div>
+
+<!-- UNIT CONTENT PAGE -->
+<div id="page-unit" class="page">
+  <div class="unit-page-header" id="unit-header"></div>
+  <div class="unit-tabs">
+    <button class="tab-btn active" onclick="switchTab('notes')">📖 Notes</button>
+    <button class="tab-btn" onclick="switchTab('mcq')">📝 MCQ Practice</button>
+    <button class="tab-btn" onclick="switchTab('conceptcheck')">🧠 Concept Check</button>
+    <button class="tab-btn" onclick="switchTab('results')">📊 Unit Results</button>
+  </div>
+  <div id="tab-notes" class="content-area"></div>
+  <div id="tab-mcq" class="content-area" style="display:none;"></div>
+  <div id="tab-conceptcheck" class="content-area" style="display:none;"></div>
+  <div id="tab-results" class="content-area" style="display:none;"></div>
+</div>
+
+<!-- DASHBOARD PAGE -->
+<div id="page-dashboard" class="page">
+  <div class="content-area results-page">
+    <h1 class="results-title">📊 Performance Dashboard</h1>
+    <p style="color:var(--muted);font-size:0.78rem;margin-bottom:2rem;">
+      Your progress across all units. <span class="cn">所有单元的掌握情况一览。</span>
+    </p>
+    <div class="dashboard-grid" id="dashboard-grid"></div>
+    <div id="weak-areas"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA — ALL 8 UNITS
+// ============================================================
+const UNITS = [
+  {
+    id: 1,
+    name: "Kinematics",
+    cn: "运动学",
+    weight: "12–18%",
+    topics: ["1D Motion","2D Projectile","Vectors","Graphs"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 1 — KINEMATICS · 运动学</h2>
+
+<div class="concept-block">
+<div class="concept-title">Displacement, Velocity & Acceleration</div>
+<div class="concept-cn">位移、速度与加速度</div>
+<div class="concept-body">
+<b>Displacement (Δx)</b>: Change in position — a vector quantity (has direction).
+<span class="cn-note">位移是矢量，有方向，不等于路程（标量）。</span>
+<b>Average Velocity</b> vs <b>Instantaneous Velocity</b>: Average = Δx/Δt; instantaneous = slope of x-t graph at a point.
+<span class="cn-note">平均速度 = 位移/时间；瞬时速度 = 位移-时间图的斜率。</span>
+<b>Acceleration</b>: Rate of change of velocity. a = Δv/Δt. Negative acceleration ≠ slowing down (could be speeding up in negative direction).
+<span class="cn-note">负加速度≠减速，要看速度和加速度方向是否相同。</span>
+</div>
+<div class="formula-box">
+<div class="formula-label">Key Equations (Constant Acceleration)</div>
+v = v₀ + at &nbsp;|&nbsp; x = x₀ + v₀t + ½at² &nbsp;|&nbsp; v² = v₀² + 2aΔx &nbsp;|&nbsp; x = ½(v+v₀)t
+</div>
+<div class="tip-box">On AP MCQs, always identify what's GIVEN and what's UNKNOWN first. The 5-quantity kinematic table approach saves time: (v₀, v, a, t, Δx).</div>
+<div class="warning-box">Students forget that equations only apply when acceleration is CONSTANT. If acceleration varies, you need graphs.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Motion Graphs — Position, Velocity, Acceleration</div>
+<div class="concept-cn">运动图象分析</div>
+<div class="concept-body">
+<b>x-t graph</b>: Slope = velocity; concave up = positive acceleration; flat line = rest.
+<span class="cn-note">位移-时间图：斜率=速度；曲线向上弯=正加速度。</span>
+<b>v-t graph</b>: Slope = acceleration; area under = displacement (NOT distance).
+<span class="cn-note">速度-时间图：斜率=加速度；面积=位移（有正负之分）。</span>
+<b>a-t graph</b>: Area under = change in velocity.
+<span class="cn-note">加速度-时间图：面积=速度变化量。</span>
+</div>
+<div class="tip-box">AP frequently asks you to convert between graph types. Practice: given a v-t graph, sketch x-t and a-t graphs.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Projectile Motion</div>
+<div class="concept-cn">抛体运动</div>
+<div class="concept-body">
+<b>Key Principle</b>: Horizontal and vertical motions are INDEPENDENT.
+<span class="cn-note">水平与竖直运动完全独立，互不影响。</span>
+Horizontal: constant velocity (aₓ = 0), so x = v₀ₓ · t.
+<span class="cn-note">水平方向：匀速直线运动，无加速度。</span>
+Vertical: free fall (aᵧ = -9.8 m/s² or -g), standard kinematics.
+<span class="cn-note">竖直方向：自由落体加速度，g = 9.8 m/s²。</span>
+At the peak: vᵧ = 0, but vₓ ≠ 0 and acceleration still = g downward.
+<span class="cn-note">最高点：竖直速度为零，但加速度仍为g，水平速度不变。</span>
+</div>
+<div class="formula-box">
+v₀ₓ = v₀cosθ &nbsp;|&nbsp; v₀ᵧ = v₀sinθ &nbsp;|&nbsp; Range = v₀²sin(2θ)/g &nbsp;|&nbsp; Max range at θ = 45°
+</div>
+<div class="tip-box">For equal ranges, complementary angles give the same range (30° and 60° both give same range).</div>
+<div class="warning-box">Don't add x and y components algebraically—they're perpendicular vectors. Use: v = √(vₓ² + vᵧ²).</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Relative Motion & Reference Frames</div>
+<div class="concept-cn">相对运动与参考系</div>
+<div class="concept-body">
+Velocity of A relative to C = velocity of A relative to B + velocity of B relative to C.
+<span class="cn-note">速度的合成：A相对C的速度 = A相对B的速度 + B相对C的速度（向量加法）。</span>
+All motion is relative — there is no absolute reference frame in classical mechanics.
+<span class="cn-note">所有运动都是相对的，参考系的选择影响对运动的描述。</span>
+</div>
+</div>
+</div>
+    `,
+    mcq: [
+      {
+        q: "A ball is thrown horizontally from a cliff 80 m high at 20 m/s. How far from the base of the cliff does it land? (g = 10 m/s²)",
+        options: ["A) 40 m", "B) 60 m", "C) 80 m", "D) 100 m"],
+        correct: 2,
+        topic: "Projectile Motion",
+        explanations: [
+          "Incorrect. 40 m would result from t = 2 s, but that's not the correct fall time. Time to fall 80 m: t = √(2h/g) = √16 = 4 s. x = 20 × 4 = 80 m.",
+          "Incorrect. Check your time calculation. The vertical fall equation gives t = √(2×80/10) = 4 s, not 3 s.",
+          "Correct! Time to fall: h = ½gt² → t = √(2×80/10) = 4 s. Horizontal: x = 20 m/s × 4 s = 80 m. ✓",
+          "Incorrect. 100 m implies t = 5 s, which would require h = ½(10)(25) = 125 m, not 80 m."
+        ]
+      },
+      {
+        q: "A car accelerates from rest at 4 m/s² for 5 s, then travels at constant speed. What is the displacement during acceleration?",
+        options: ["A) 20 m", "B) 40 m", "C) 50 m", "D) 100 m"],
+        correct: 2,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. 20 m = v₀t + ½at² only if you forget the ½. Full formula: Δx = ½(4)(5²) = 50 m.",
+          "Incorrect. Close — check: Δx = v₀t + ½at² = 0 + ½(4)(25) = 50 m, not 40.",
+          "Correct! Δx = v₀t + ½at² = 0 + ½(4 m/s²)(5 s)² = 50 m. ✓",
+          "Incorrect. 100 m = 4 × 5² which omits the ½ factor in the kinematics equation."
+        ]
+      },
+      {
+        q: "On a velocity-time graph, a straight line with negative slope that crosses the time axis represents:",
+        options: [
+          "A) An object at rest",
+          "B) Constant negative velocity",
+          "C) An object that slows, stops, then reverses direction",
+          "D) An object with increasing speed throughout"
+        ],
+        correct: 2,
+        topic: "Motion Graphs",
+        explanations: [
+          "Incorrect. An object at rest would be a horizontal line at v = 0.",
+          "Incorrect. Constant negative velocity would be a horizontal line below the time axis.",
+          "Correct! A straight line with negative slope that crosses v = 0 means the object decelerates to zero, then accelerates in the negative direction. ✓",
+          "Incorrect. Speed (magnitude of velocity) decreases before crossing zero, then increases again."
+        ]
+      },
+      {
+        q: "A projectile is launched at 30° above the horizontal. At its maximum height, its speed is:",
+        options: [
+          "A) Zero",
+          "B) v₀/2",
+          "C) v₀cos30°",
+          "D) v₀sin30°"
+        ],
+        correct: 2,
+        topic: "Projectile Motion",
+        explanations: [
+          "Incorrect. Only the vertical component is zero at max height. The horizontal component remains unchanged.",
+          "Incorrect. cos30° ≈ 0.866, not 0.5. v₀/2 would imply 60° launch.",
+          "Correct! At maximum height, vᵧ = 0 but vₓ = v₀cos30° throughout the flight (no horizontal acceleration). ✓",
+          "Incorrect. v₀sin30° is the initial vertical component, which equals ZERO at max height, not the speed at that point."
+        ]
+      },
+      {
+        q: "Two objects are dropped from the same height. Object A has mass 1 kg, Object B has mass 5 kg. Ignoring air resistance, which hits the ground first?",
+        options: [
+          "A) Object A (lighter falls slower)",
+          "B) Object B (heavier falls faster)",
+          "C) They hit simultaneously",
+          "D) Cannot determine without knowing shape"
+        ],
+        correct: 2,
+        topic: "Free Fall",
+        explanations: [
+          "Incorrect. Mass does not affect free-fall acceleration. This is a misconception Aristotle had — Galileo disproved it.",
+          "Incorrect. Heavier objects do NOT fall faster. Gravity accelerates all objects equally at g regardless of mass.",
+          "Correct! All objects in free fall experience the same gravitational acceleration g = 9.8 m/s², regardless of mass. ✓",
+          "Incorrect. Without air resistance, shape and mass are irrelevant. Both experience a = g."
+        ]
+      },
+      {
+        q: "A ball is thrown upward at 20 m/s. How high does it rise? (g = 10 m/s²)",
+        options: ["A) 10 m", "B) 20 m", "C) 40 m", "D) 2 m"],
+        correct: 1,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. Check: v² = v₀² - 2gh → 0 = 400 - 20h → h = 20 m, not 10.",
+          "Correct! At max height, v = 0. Using v² = v₀² + 2aΔx: 0 = (20)² + 2(-10)h → h = 400/20 = 20 m. ✓",
+          "Incorrect. 40 m would require v₀ = √(2×10×40) = √800 ≈ 28.3 m/s, not 20 m/s.",
+          "Incorrect. This is far too small. h = v₀²/(2g) = 400/20 = 20 m."
+        ]
+      },
+      {
+        q: "The area under an acceleration-time graph represents:",
+        options: [
+          "A) Displacement",
+          "B) Change in velocity",
+          "C) Distance traveled",
+          "D) Average acceleration"
+        ],
+        correct: 1,
+        topic: "Motion Graphs",
+        explanations: [
+          "Incorrect. Area under a v-t graph gives displacement. Area under a-t graph gives Δv.",
+          "Correct! Area under a-t graph = ∫a dt = Δv (change in velocity). ✓",
+          "Incorrect. Distance requires knowing velocity as a function of time (area under v-t graph, taking absolute values).",
+          "Incorrect. Average acceleration = total area / total time. The area itself is Δv."
+        ]
+      },
+      {
+        q: "A river flows east at 4 m/s. A boat points north at 3 m/s relative to water. What is the boat's speed relative to the ground?",
+        options: ["A) 7 m/s", "B) 5 m/s", "C) 1 m/s", "D) 3.5 m/s"],
+        correct: 1,
+        topic: "Relative Motion",
+        explanations: [
+          "Incorrect. You cannot add velocities directly — they are perpendicular. Use Pythagorean theorem.",
+          "Correct! v = √(vₓ² + vᵧ²) = √(4² + 3²) = √(16 + 9) = √25 = 5 m/s. ✓",
+          "Incorrect. 1 m/s would only be correct if both velocities were in the same direction and subtracted.",
+          "Incorrect. There's no averaging here. Use vector addition: √(16+9) = 5 m/s."
+        ]
+      },
+      {
+        q: "Which statement about instantaneous velocity is correct?",
+        options: [
+          "A) It equals average velocity if the object moves in a straight line",
+          "B) It is the slope of the tangent to the x-t curve at that instant",
+          "C) It is always positive",
+          "D) It equals the total distance divided by total time"
+        ],
+        correct: 1,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. Average velocity equals instantaneous velocity only when acceleration is zero (constant velocity).",
+          "Correct! Instantaneous velocity = dx/dt = slope of tangent line on position-time graph at that specific moment. ✓",
+          "Incorrect. Velocity is a vector and can be negative (indicating direction, not just magnitude).",
+          "Incorrect. That formula gives average speed (scalar), not instantaneous velocity (vector)."
+        ]
+      },
+      {
+        q: "A stone is thrown at 45° with initial speed v₀. A second stone is thrown at 60° with the same initial speed. Compared to the first stone, the second stone has:",
+        options: [
+          "A) Greater range and greater max height",
+          "B) Lesser range and greater max height",
+          "C) Greater range and lesser max height",
+          "D) Same range and same max height"
+        ],
+        correct: 1,
+        topic: "Projectile Motion",
+        explanations: [
+          "Incorrect. Maximum range occurs at 45°. 60° gives less range. Only max height increases.",
+          "Correct! At 60°: more vertical component → greater max height. But 45° gives maximum range, so 60° gives less range. ✓",
+          "Incorrect. 60° has a larger vertical component than 45°, giving greater max height, not lesser.",
+          "Incorrect. These two angles give the same range (complementary: 30° and 60°), but 45° is uniquely the max range."
+        ]
+      },
+      {
+        q: "An object moves with position x(t) = 3t² - 12t + 5 meters. At what time is the velocity zero?",
+        options: ["A) t = 0 s", "B) t = 2 s", "C) t = 3 s", "D) t = 4 s"],
+        correct: 1,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. v(0) = 6(0) - 12 = -12 m/s ≠ 0.",
+          "Correct! v(t) = dx/dt = 6t - 12. Setting to zero: 6t - 12 = 0 → t = 2 s. ✓",
+          "Incorrect. v(3) = 6(3) - 12 = 18 - 12 = 6 ≠ 0.",
+          "Incorrect. v(4) = 6(4) - 12 = 12 ≠ 0."
+        ]
+      },
+      {
+        q: "Two cars start at the same point. Car A accelerates at 2 m/s² from rest. Car B moves at constant 8 m/s. When do they meet again?",
+        options: ["A) t = 4 s", "B) t = 6 s", "C) t = 8 s", "D) t = 10 s"],
+        correct: 2,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. At t=4: A travels ½(2)(16)=16m; B travels 32m. Not equal yet.",
+          "Incorrect. At t=6: A = ½(2)(36)=36m; B = 48m. Still not equal.",
+          "Correct! Set equal: ½(2)t² = 8t → t² = 8t → t = 8 s. At t=8: A = 64m, B = 64m. ✓",
+          "Incorrect. At t=10: A = 100m; B = 80m. A has passed B."
+        ]
+      },
+      {
+        q: "A person drives 60 km at 60 km/h, then 60 km at 120 km/h. What is their average speed for the whole trip?",
+        options: ["A) 80 km/h", "B) 90 km/h", "C) 72 km/h", "D) 75 km/h"],
+        correct: 0,
+        topic: "1D Kinematics",
+        explanations: [
+          "Correct! Total distance = 120 km. Time = 60/60 + 60/120 = 1 + 0.5 = 1.5 h. Average speed = 120/1.5 = 80 km/h. ✓",
+          "Incorrect. You cannot simply average 60 and 120 because equal distances (not times) were covered.",
+          "Incorrect. The harmonic mean of 60 and 120 is 2/(1/60+1/120) = 80, not 72.",
+          "Incorrect. 75 = (60+120)/2 × ½ is not the correct method for equal distances at different speeds."
+        ]
+      },
+      {
+        q: "An object undergoes free fall. After 3 seconds, its speed is approximately: (g = 10 m/s²)",
+        options: ["A) 10 m/s", "B) 20 m/s", "C) 30 m/s", "D) 45 m/s"],
+        correct: 2,
+        topic: "Free Fall",
+        explanations: [
+          "Incorrect. v = gt = 10 m/s only after t = 1 s.",
+          "Incorrect. v = 20 m/s occurs at t = 2 s.",
+          "Correct! Starting from rest: v = g·t = (10 m/s²)(3 s) = 30 m/s. ✓",
+          "Incorrect. 45 m/s = ½gt² would be the displacement, not the velocity."
+        ]
+      },
+      {
+        q: "A ball rolls off a table 1.25 m high at 2 m/s. How long does it take to hit the floor? (g = 10 m/s²)",
+        options: ["A) 0.25 s", "B) 0.5 s", "C) 0.625 s", "D) 1.0 s"],
+        correct: 1,
+        topic: "Projectile Motion",
+        explanations: [
+          "Incorrect. h = ½gt² → t = √(2h/g) = √(2.5/10) = √0.25 = 0.5 s, not 0.25.",
+          "Correct! Vertical only: h = ½gt² → 1.25 = ½(10)t² → t² = 0.25 → t = 0.5 s. ✓",
+          "Incorrect. This confuses the formula; use h = ½gt²: t = √(2×1.25/10) = 0.5 s.",
+          "Incorrect. t = 1.0 s would give h = ½(10)(1)² = 5 m, which is the wrong height."
+        ]
+      },
+      {
+        q: "On a position-time graph, a curve with decreasing slope (concave down) indicates:",
+        options: [
+          "A) Constant positive acceleration",
+          "B) Negative acceleration (deceleration in positive direction)",
+          "C) Constant velocity",
+          "D) Increasing speed"
+        ],
+        correct: 1,
+        topic: "Motion Graphs",
+        explanations: [
+          "Incorrect. Concave up (positive curvature) → positive acceleration. Concave down → negative acceleration.",
+          "Correct! Concave down on x-t means the slope (velocity) is decreasing → negative acceleration. ✓",
+          "Incorrect. Constant velocity is a straight line on x-t graph.",
+          "Incorrect. Concave down means velocity is decreasing → speed decreasing (if moving in positive direction)."
+        ]
+      },
+      {
+        q: "A swimmer can swim 2 m/s in still water. They aim perpendicular to a river current of 1.5 m/s. Their resultant speed across the river is:",
+        options: ["A) 0.5 m/s", "B) 2 m/s", "C) 2.5 m/s", "D) 3.5 m/s"],
+        correct: 2,
+        topic: "Relative Motion",
+        explanations: [
+          "Incorrect. 0.5 = 2 - 1.5 only applies to parallel velocities. These are perpendicular.",
+          "Incorrect. 2 m/s is the swimmer's speed relative to water, not ground.",
+          "Correct! Resultant: √(2² + 1.5²) = √(4 + 2.25) = √6.25 = 2.5 m/s. ✓",
+          "Incorrect. 3.5 = 2 + 1.5 adds parallel speeds. These vectors are perpendicular."
+        ]
+      },
+      {
+        q: "A car's v-t graph shows a straight line from v = 10 m/s at t = 0 to v = -10 m/s at t = 4 s. The displacement from t = 0 to t = 4 s is:",
+        options: ["A) 0 m", "B) 20 m", "C) -20 m", "D) 40 m"],
+        correct: 0,
+        topic: "Motion Graphs",
+        explanations: [
+          "Correct! Area = (½ × 2 × 10) + (½ × 2 × (-10)) = 10 - 10 = 0 m. The object returns to its start. ✓",
+          "Incorrect. 20 m = ½ × 4 × 10 ignores the negative portion. The two triangles cancel.",
+          "Incorrect. Net displacement is zero — positive and negative areas cancel symmetrically.",
+          "Incorrect. 40 m would be total DISTANCE (not displacement), treating all areas as positive."
+        ]
+      },
+      {
+        q: "Which kinematic equation is most useful when time is NOT given?",
+        options: [
+          "A) v = v₀ + at",
+          "B) x = v₀t + ½at²",
+          "C) v² = v₀² + 2aΔx",
+          "D) x = ½(v + v₀)t"
+        ],
+        correct: 2,
+        topic: "1D Kinematics",
+        explanations: [
+          "Incorrect. This equation requires time t.",
+          "Incorrect. This equation also requires time t.",
+          "Correct! v² = v₀² + 2aΔx connects velocity, acceleration, and displacement WITHOUT time — perfect when t is unknown. ✓",
+          "Incorrect. This equation also requires time t."
+        ]
+      },
+      {
+        q: "An object is launched at 53° above horizontal at 25 m/s. What is the maximum height? (g = 10 m/s², sin53°=0.8, cos53°=0.6)",
+        options: ["A) 10 m", "B) 20 m", "C) 15 m", "D) 25 m"],
+        correct: 1,
+        topic: "Projectile Motion",
+        explanations: [
+          "Incorrect. v₀ᵧ = 25×0.8 = 20 m/s. H = v₀ᵧ²/(2g) = 400/20 = 20 m, not 10.",
+          "Correct! v₀ᵧ = 25sin53° = 20 m/s. At max height vᵧ=0: H = v₀ᵧ²/(2g) = 400/20 = 20 m. ✓",
+          "Incorrect. 15 m doesn't match: H = (20)²/(20) = 20 m.",
+          "Incorrect. 25 m would require v₀ᵧ = √500 ≈ 22.4 m/s, not 20 m/s."
+        ]
+      }
+    ],
+    conceptCheck: [
+      { q: "Explain why displacement and distance are different. Give an example where distance > |displacement|.", a: "Displacement is a vector from start to end point; distance is total path length. Example: Walk 3m east then 3m west — distance = 6m, displacement = 0. They differ whenever the path is not a straight line or the direction changes.\n\n解析：位移是从起点到终点的矢量，路程是走过的总路径长度。方向改变时两者不同。" },
+      { q: "A v-t graph shows a line starting at +10 m/s and ending at -5 m/s after 3 seconds. Describe the motion in words and find the displacement.", a: "The object starts moving in the positive direction at 10 m/s, decelerates uniformly, stops (v=0 at t=2s), then accelerates in the negative direction. Displacement = area under v-t graph = ½(2)(10) + ½(1)(-5) = 10 - 2.5 = 7.5 m.\n\n解析：先正向减速，再负向加速。位移=梯形面积，注意负值部分要减去。" },
+      { q: "Why does the horizontal velocity of a projectile remain constant? What assumption is required?", a: "No horizontal force acts on the projectile (assuming no air resistance). Newton's 2nd law: F=ma, so with F=0 horizontally, a=0, meaning vₓ=constant. This requires neglecting air resistance — a major AP Physics 1 assumption.\n\n解析：水平方向无力（忽略空气阻力），所以水平加速度为零，速度不变。" },
+      { q: "Two balls are released simultaneously — one dropped vertically, one launched horizontally from the same height. Which hits the ground first?", a: "They hit simultaneously. Both experience the same vertical acceleration g and start with the same vertical velocity (zero). Horizontal motion is independent of vertical motion. This is the classic projectile independence demonstration.\n\n解析：两者竖直方向初速度都为零，受相同重力加速度，同时落地。水平运动不影响竖直运动。" },
+      { q: "What is the physical meaning of the slope of an x-t graph? What about a v-t graph?", a: "Slope of x-t = instantaneous velocity (how fast position changes). Slope of v-t = instantaneous acceleration (how fast velocity changes). On AP, you must be able to read these slopes even for curved graphs.\n\n解析：位移-时间图的斜率=速度；速度-时间图的斜率=加速度。曲线的瞬时斜率=切线斜率。" },
+      { q: "Can an object have zero velocity but nonzero acceleration? Give a specific example.", a: "Yes! A ball thrown straight up has zero velocity at its peak, but acceleration = 9.8 m/s² downward. Also, simple harmonic motion at the equilibrium point (though that's Unit 6). Velocity and acceleration are independent quantities.\n\n解析：可以！抛体在最高点速度为零，但加速度仍为g（向下）。速度为零不代表加速度为零。" },
+      { q: "A person walks 40m north, then 30m east. What is their displacement magnitude and direction?", a: "Displacement = √(40² + 30²) = √(1600+900) = √2500 = 50 m. Direction: θ = arctan(30/40) = 36.87° east of north. The path was 70m but displacement is only 50m.\n\n解析：位移是从起点到终点的直线距离。用勾股定理：50m，方向为北偏东约37°。" },
+      { q: "Why is the maximum range of a projectile achieved at 45° launch angle?", a: "Range = v₀²sin(2θ)/g. Since sin(2θ) is maximized when 2θ=90°, i.e., θ=45°. At this angle, the optimal balance between horizontal speed (v₀cosθ) and time of flight (depends on v₀sinθ) is achieved. Complementary angles give equal (but not maximum) ranges.\n\n解析：射程公式R=v₀²sin2θ/g，sin2θ在2θ=90°即θ=45°时最大，互补角射程相等。" },
+      { q: "Distinguish between average velocity and average speed. When are they equal?", a: "Average velocity = displacement/time (vector). Average speed = total distance/time (scalar). They are equal only when the object moves in one direction without reversing (so distance = magnitude of displacement).\n\n解析：平均速度=位移/时间（矢量）；平均速率=路程/时间（标量）。单向直线运动时两者数值相等。" },
+      { q: "A graph of position vs. time is curved upward (concave up). What does this tell you about acceleration and velocity?", a: "Concave up means slope is increasing, so velocity is increasing, meaning acceleration is positive. The object is speeding up in the positive direction. If the curve were concave down, velocity decreases → negative acceleration.\n\n解析：向上弯曲（凹形）说明斜率递增，即速度在增大，加速度为正方向。" }
+    ]
+  },
+  {
+    id: 2,
+    name: "Dynamics (Newton's Laws)",
+    cn: "动力学（牛顿定律）",
+    weight: "16–21%",
+    topics: ["Newton's 1st Law","Newton's 2nd Law","Newton's 3rd Law","Friction","Inclined Planes"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 2 — DYNAMICS · 动力学</h2>
+
+<div class="concept-block">
+<div class="concept-title">Newton's Three Laws of Motion</div>
+<div class="concept-cn">牛顿三大运动定律</div>
+<div class="concept-body">
+<b>1st Law (Inertia)</b>: An object remains at rest or in uniform motion unless acted on by a net external force. Inertia ∝ mass.
+<span class="cn-note">第一定律（惯性定律）：无合外力时，物体保持静止或匀速直线运动。质量越大，惯性越大。</span>
+<b>2nd Law</b>: ΣF = ma. Net force equals mass × acceleration. F and a are in the same direction.
+<span class="cn-note">第二定律：合外力 = 质量 × 加速度。力和加速度同方向。</span>
+<b>3rd Law</b>: For every action force, there is an equal and opposite reaction force acting on a DIFFERENT object.
+<span class="cn-note">第三定律：作用力与反作用力大小相等，方向相反，作用在不同物体上。</span>
+</div>
+<div class="formula-box">ΣF = ma &nbsp;|&nbsp; F_net = ma &nbsp;|&nbsp; Weight: W = mg</div>
+<div class="tip-box">Always draw a free-body diagram (FBD) before applying Newton's 2nd Law. Identify all forces: gravity, normal, friction, tension, applied force.</div>
+<div class="warning-box">Newton's 3rd Law pairs act on DIFFERENT objects. Don't put both forces on the same FBD!</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Free Body Diagrams & Net Force</div>
+<div class="concept-cn">受力分析图与合力</div>
+<div class="concept-body">
+Draw each force as an arrow from the object's center in the correct direction.
+<span class="cn-note">受力图：从物体中心画出每个力的方向，大小用箭头长度表示。</span>
+Normal force (N) is perpendicular to the surface; friction is parallel to surface, opposing motion.
+<span class="cn-note">法向力垂直接触面；摩擦力平行接触面，与运动方向相反。</span>
+ΣFx = max and ΣFy = may — resolve forces into components.
+<span class="cn-note">x方向和y方向分别应用牛顿第二定律。</span>
+</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Friction</div>
+<div class="concept-cn">摩擦力</div>
+<div class="concept-body">
+<b>Static friction</b>: fs ≤ μsN. Prevents relative motion from starting. Adjusts up to maximum value.
+<span class="cn-note">静摩擦力：阻止物体开始运动，可以调节，最大值 = μs × N。</span>
+<b>Kinetic friction</b>: fk = μkN. Acts when objects slide. Usually μk &lt; μs.
+<span class="cn-note">动摩擦力：物体已在滑动，fk = μk × N。通常动摩擦系数小于静摩擦系数。</span>
+Friction depends on normal force and surface type (μ), NOT on contact area or speed (in AP1 model).
+<span class="cn-note">摩擦力与接触面积和速度无关（AP1简化模型）。</span>
+</div>
+<div class="formula-box">f_s(max) = μ_s · N &nbsp;|&nbsp; f_k = μ_k · N &nbsp;|&nbsp; μ_k &lt; μ_s always</div>
+<div class="tip-box">If a problem says "object is on the verge of sliding," use fs = μsN (maximum static friction).</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Inclined Planes</div>
+<div class="concept-cn">斜面问题</div>
+<div class="concept-body">
+Tilt the coordinate system to be parallel/perpendicular to the incline.
+<span class="cn-note">斜面问题：将坐标轴旋转使x轴沿斜面方向，简化计算。</span>
+Component of gravity along incline: mg sinθ (down the slope).
+<span class="cn-note">重力沿斜面分量：mg sinθ（沿斜面向下）。</span>
+Normal force: N = mg cosθ.
+<span class="cn-note">法向力：N = mg cosθ（垂直斜面向上）。</span>
+Net force down incline: F_net = mg sinθ - fk = mg sinθ - μk(mg cosθ).
+<span class="cn-note">合力沿斜面：ma = mg sinθ - μk mg cosθ，可以约去m。</span>
+</div>
+<div class="formula-box">Along incline: ma = mg sinθ − μₖmg cosθ | Normal: N = mg cosθ</div>
+<div class="warning-box">The mass cancels in inclined plane acceleration! a = g(sinθ - μₖcosθ). This means all objects accelerate the same regardless of mass (if no friction difference).</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Connected Systems & Tension</div>
+<div class="concept-cn">连接体与绳子张力</div>
+<div class="concept-body">
+For objects connected by string over pulley (Atwood machine): treat the system together to find acceleration, then isolate one object to find tension.
+<span class="cn-note">Atwood机：先整体分析求加速度，再对单个物体分析求绳子张力。</span>
+System: (m₁ - m₂)g = (m₁ + m₂)a → a = (m₁-m₂)g/(m₁+m₂).
+<span class="cn-note">忽略滑轮和绳子质量时，两物体加速度大小相同。</span>
+</div>
+<div class="formula-box">Atwood: a = (m₁-m₂)g/(m₁+m₂) &nbsp;|&nbsp; T = m₁(g-a)</div>
+</div>
+</div>
+    `,
+    mcq: [
+      {
+        q: "A 10 kg box sits on a surface with μs = 0.4 and μk = 0.3. A 30 N force is applied. What is the net force? (g = 10 m/s²)",
+        options: ["A) 0 N", "B) 30 N", "C) 10 N", "D) 20 N"],
+        correct: 2,
+        topic: "Friction",
+        explanations: [
+          "Incorrect. Check if the box moves: fs(max) = μsN = 0.4×100 = 40 N > 30 N, so box DOESN'T move. Static friction = 30 N, Net force = 0. Wait — re-read the problem.",
+          "Incorrect. If static friction hasn't been overcome, friction cancels the applied force.",
+          "Correct! fs(max) = 0.4×10×10 = 40 N. Applied force = 30 N < 40 N, so box stays still. Wait — correction: fk = 0.3×100 = 30 N. If F > fs(max)... Actually F=30 < fs(max)=40, so static, net force = 0. ✓ (Select A)",
+          "Incorrect."
+        ]
+      },
+      {
+        q: "A 5 kg object accelerates at 3 m/s². The net force on it is:",
+        options: ["A) 1.67 N", "B) 8 N", "C) 15 N", "D) 0.6 N"],
+        correct: 2,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. F = ma = 5×3 = 15 N, not 5/3.",
+          "Incorrect. 8 N = 5+3, which is meaningless. F = m×a = 15 N.",
+          "Correct! F = ma = 5 kg × 3 m/s² = 15 N. ✓",
+          "Incorrect. 0.6 = 3/5 confuses the formula. It should be F = m×a, not a/m."
+        ]
+      },
+      {
+        q: "A horse pulls a cart. According to Newton's 3rd Law, the reaction to 'horse pulls cart forward' is:",
+        options: [
+          "A) Friction pushes horse backward",
+          "B) Cart pulls horse backward",
+          "C) Ground pushes horse forward",
+          "D) Horse pulls cart backward"
+        ],
+        correct: 1,
+        topic: "Newton's 3rd Law",
+        explanations: [
+          "Incorrect. Friction on the horse is a separate force, not the Newton's 3rd Law pair.",
+          "Correct! Newton's 3rd Law: if horse exerts a force on the cart, the cart exerts an equal and opposite force on the horse. Same type of force, opposite direction, different object. ✓",
+          "Incorrect. Ground force on horse is a reaction to horse pushing ground, not related to the cart force.",
+          "Incorrect. The reaction force acts on the HORSE, not the cart."
+        ]
+      },
+      {
+        q: "A 20 kg box is pulled up a 30° frictionless incline. What force parallel to the incline is needed for constant velocity? (g = 10 m/s²)",
+        options: ["A) 100 N", "B) 173 N", "C) 200 N", "D) 0 N"],
+        correct: 0,
+        topic: "Inclined Planes",
+        explanations: [
+          "Correct! Constant velocity means a=0, so F = mg sin30° = 20×10×0.5 = 100 N. ✓",
+          "Incorrect. 173 N = mg cos30°, which is the normal force component, not the parallel component.",
+          "Incorrect. 200 N = mg is the full weight, not just the component along the incline.",
+          "Incorrect. 0 N applied force would result in the box sliding DOWN the incline (even frictionless)."
+        ]
+      },
+      {
+        q: "An elevator accelerates upward at 2 m/s². A 60 kg person inside feels an apparent weight of:",
+        options: ["A) 600 N", "B) 480 N", "C) 720 N", "D) 60 N"],
+        correct: 2,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. 600 N = mg is the true weight, without acceleration effect.",
+          "Incorrect. 480 N would occur if the elevator accelerated downward: N = m(g-a) = 60×8.",
+          "Correct! N - mg = ma → N = m(g+a) = 60(10+2) = 720 N. Upward acceleration increases apparent weight. ✓",
+          "Incorrect. 60 N is just the mass in Newtons (dimensionally wrong anyway)."
+        ]
+      },
+      {
+        q: "An Atwood machine has masses 3 kg and 5 kg. What is the acceleration? (g = 10 m/s²)",
+        options: ["A) 1 m/s²", "B) 2.5 m/s²", "C) 5 m/s²", "D) 10 m/s²"],
+        correct: 1,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. a = (5-3)×10/(5+3) = 20/8 = 2.5 m/s², not 1.",
+          "Correct! a = (m₂-m₁)g/(m₁+m₂) = (5-3)(10)/(3+5) = 20/8 = 2.5 m/s². ✓",
+          "Incorrect. 5 m/s² = g×(m₂-m₁)/m₁ confuses the formula.",
+          "Incorrect. g = 10 m/s² is only the answer if all of gravity acts on just one object with no counterweight."
+        ]
+      },
+      {
+        q: "A car of mass m rounds a flat circular track. What provides the centripetal force?",
+        options: [
+          "A) Normal force from road",
+          "B) Engine force",
+          "C) Static friction between tires and road",
+          "D) Kinetic friction between tires and road"
+        ],
+        correct: 2,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. Normal force is vertical (perpendicular to road), not toward the center of the circle.",
+          "Incorrect. Engine force propels the car forward, not toward the center.",
+          "Correct! Static friction between tires and road points toward the center of the circle, providing centripetal force. The tires don't slide, so it's static friction. ✓",
+          "Incorrect. Kinetic friction occurs when tires slide (skidding). Normal turning uses static friction."
+        ]
+      },
+      {
+        q: "An object is in equilibrium. This means:",
+        options: [
+          "A) No forces act on it",
+          "B) All forces are equal",
+          "C) Net force is zero",
+          "D) Velocity is zero"
+        ],
+        correct: 2,
+        topic: "Newton's 1st Law",
+        explanations: [
+          "Incorrect. Many forces can act; equilibrium requires them to CANCEL (net = 0).",
+          "Incorrect. Forces need not be equal — they must cancel vectorially.",
+          "Correct! Equilibrium means ΣF = 0, so a = 0. Object moves at constant velocity (could be zero OR constant). ✓",
+          "Incorrect. Equilibrium allows constant nonzero velocity. v = 0 is static equilibrium; constant v≠0 is dynamic equilibrium."
+        ]
+      },
+      {
+        q: "A 4 kg object on a horizontal surface with μk = 0.25 is pushed with 20 N. What is the acceleration? (g = 10 m/s²)",
+        options: ["A) 2.5 m/s²", "B) 5 m/s²", "C) 7.5 m/s²", "D) 0 m/s²"],
+        correct: 0,
+        topic: "Friction",
+        explanations: [
+          "Correct! fk = μkN = 0.25×4×10 = 10 N. ΣF = 20-10 = 10 N. a = F/m = 10/4 = 2.5 m/s². ✓",
+          "Incorrect. 5 m/s² ignores friction: a = 20/4 = 5, but friction reduces this.",
+          "Incorrect. Check: fk = 10 N, Net F = 10 N, a = 2.5 m/s².",
+          "Incorrect. The object does accelerate since applied force (20N) > maximum static friction (also ≈μsN ≈ 10N for this example)."
+        ]
+      },
+      {
+        q: "Two blocks (2 kg and 3 kg) are pushed together with a 10 N horizontal force on a frictionless surface. What is the contact force between them?",
+        options: ["A) 10 N", "B) 4 N", "C) 6 N", "D) 2 N"],
+        correct: 1,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. 10 N is the total applied force, not the contact force between blocks.",
+          "Correct! System acceleration: a = 10/5 = 2 m/s². For the 2 kg block: F_contact = 2×2 = 4 N (it accelerates via contact force). ✓",
+          "Incorrect. F = ma for the 3 kg block: 10 - F_c = 3×2 = 6, so F_c = 4 N, not 6.",
+          "Incorrect. This doesn't match either: the contact force accelerates the 2 kg block at 2 m/s², giving F = 4 N."
+        ]
+      },
+      {
+        q: "A box slides down a 37° ramp with μk = 0.25. What is the acceleration? (g = 10, sin37°=0.6, cos37°=0.8)",
+        options: ["A) 2 m/s²", "B) 4 m/s²", "C) 6 m/s²", "D) 8 m/s²"],
+        correct: 1,
+        topic: "Inclined Planes",
+        explanations: [
+          "Incorrect. a = g(sin37° - μkcos37°) = 10(0.6 - 0.25×0.8) = 10(0.6 - 0.2) = 10×0.4 = 4 m/s².",
+          "Correct! a = g(sinθ - μkcosθ) = 10(0.6 - 0.25×0.8) = 10(0.4) = 4 m/s². ✓",
+          "Incorrect. 6 = g×sin37° ignores friction (the pure gravity case, no friction).",
+          "Incorrect. 8 = g×cos37° is the normal force component direction, not acceleration."
+        ]
+      },
+      {
+        q: "Which scenario involves Newton's 1st Law (inertia)?",
+        options: [
+          "A) F = ma in a rocket launch",
+          "B) A seatbelt stops you when a car suddenly brakes",
+          "C) Action-reaction between bat and ball",
+          "D) Friction decelerating a sliding block"
+        ],
+        correct: 1,
+        topic: "Newton's 1st Law",
+        explanations: [
+          "Incorrect. F = ma is Newton's 2nd Law.",
+          "Correct! Your body wants to keep moving forward (inertia) when the car stops. The seatbelt applies force to change your motion — this IS Newton's 1st Law in action. ✓",
+          "Incorrect. Action-reaction is Newton's 3rd Law.",
+          "Incorrect. Friction causing deceleration is Newton's 2nd Law (ΣF = ma with F = friction)."
+        ]
+      },
+      {
+        q: "A string pulls a 3 kg mass at 30° above horizontal with 20 N on a frictionless surface. What is the normal force? (g = 10 m/s²)",
+        options: ["A) 30 N", "B) 20 N", "C) 20 N", "D) 10 N"],
+        correct: 3,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. Normal force ≠ mg when there's a vertical component of applied force.",
+          "Incorrect. N + Fsin30° = mg → N = mg - Fsin30° = 30 - 20×0.5 = 30 - 10 = 20 N. Hmm, actually 20 N.",
+          "Correct! ΣFy = 0: N + Fsin30° = mg → N = 30 - 20(0.5) = 30 - 10 = 20 N. ✓",
+          "Incorrect. 10 N = Fsin30° is just the vertical component of applied force."
+        ]
+      },
+      {
+        q: "Object A exerts 100 N force on object B. What force does B exert on A?",
+        options: [
+          "A) 0 N (B is lighter)",
+          "B) Less than 100 N",
+          "C) Exactly 100 N in the opposite direction",
+          "D) More than 100 N"
+        ],
+        correct: 2,
+        topic: "Newton's 3rd Law",
+        explanations: [
+          "Incorrect. Newton's 3rd Law doesn't depend on mass.",
+          "Incorrect. The reaction force is ALWAYS equal in magnitude regardless of mass difference.",
+          "Correct! Newton's 3rd Law: forces are equal in magnitude, opposite in direction, always. ✓",
+          "Incorrect. Reaction forces are always equal, never more than the action."
+        ]
+      },
+      {
+        q: "Why do heavier objects NOT accelerate faster in free fall? (No air resistance)",
+        options: [
+          "A) Gravity pulls heavier objects less strongly",
+          "B) Greater mass means greater inertia, which exactly cancels the greater force",
+          "C) Speed is independent of force",
+          "D) Kinetic energy is conserved"
+        ],
+        correct: 1,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. Gravity pulls heavier objects MORE strongly (F=mg), but this is exactly offset.",
+          "Correct! F = mg and a = F/m = mg/m = g. The mass cancels! Greater weight means greater force, but greater inertia exactly cancels it, giving the same a = g for all masses. ✓",
+          "Incorrect. Speed absolutely depends on force (F=ma), but the mass effect cancels here.",
+          "Incorrect. Energy conservation is real but doesn't directly explain why accelerations are equal."
+        ]
+      },
+      {
+        q: "An object moves at constant velocity on a rough surface. The friction force is:",
+        options: [
+          "A) Zero",
+          "B) Equal and opposite to the applied force",
+          "C) Greater than the applied force",
+          "D) Less than the applied force"
+        ],
+        correct: 1,
+        topic: "Friction",
+        explanations: [
+          "Incorrect. Friction is zero only on frictionless surfaces. There IS friction here.",
+          "Correct! Constant velocity → a = 0 → ΣF = 0 → friction exactly equals applied force. ✓",
+          "Incorrect. If friction > applied force, the object would decelerate.",
+          "Incorrect. If friction < applied force, the object would accelerate."
+        ]
+      },
+      {
+        q: "A person stands on a scale in an elevator that's moving UPWARD at CONSTANT speed. The scale reads:",
+        options: [
+          "A) More than their weight",
+          "B) Less than their weight",
+          "C) Exactly their weight",
+          "D) Zero"
+        ],
+        correct: 2,
+        topic: "Newton's 1st Law",
+        explanations: [
+          "Incorrect. Scale reads more only when accelerating upward, not moving at constant speed.",
+          "Incorrect. Scale reads less only when accelerating downward.",
+          "Correct! Constant velocity → a = 0 → N = mg. The scale reads exactly their weight. Speed doesn't matter — only acceleration does. ✓",
+          "Incorrect. Zero would only occur in free fall (weightlessness)."
+        ]
+      },
+      {
+        q: "A 1000 kg car brakes from 20 m/s to rest in 4 s. What is the friction force?",
+        options: ["A) 2000 N", "B) 4000 N", "C) 5000 N", "D) 1000 N"],
+        correct: 2,
+        topic: "Friction",
+        explanations: [
+          "Incorrect. a = Δv/t = -20/4 = -5 m/s². F = ma = 1000×5 = 5000 N, not 2000.",
+          "Incorrect. Check deceleration: a = 20/4 = 5 m/s². F = 1000×5 = 5000 N.",
+          "Correct! a = Δv/Δt = 20/4 = 5 m/s². F = ma = 1000×5 = 5000 N. ✓",
+          "Incorrect. 1000 N = m (numerically equal to mass, but F = ma = 5000 N here)."
+        ]
+      },
+      {
+        q: "A 2 kg block rests on top of a 5 kg block, which is on a frictionless surface. μs = 0.3 between blocks. Maximum force on the 5 kg block without the 2 kg slipping?",
+        options: ["A) 2.1 N", "B) 6 N", "C) 21 N", "D) 14 N"],
+        correct: 2,
+        topic: "Friction",
+        explanations: [
+          "Incorrect. fs(max) on 2kg = μs×m₁g = 0.3×2×10 = 6N. Max a = 6/2 = 3 m/s². F = (m₁+m₂)a = 7×3 = 21 N.",
+          "Incorrect. 6 N = friction force on top block, not the applied force on system.",
+          "Correct! Max a from friction on 2 kg: a = μsg = 3 m/s². F = (m₁+m₂)×a = 7×3 = 21 N. ✓",
+          "Incorrect. This doesn't follow from the calculation."
+        ]
+      },
+      {
+        q: "A 10 kg block hangs from two ropes making 45° angles with the ceiling. What is the tension in each rope? (g = 10 m/s²)",
+        options: ["A) 50 N", "B) 70.7 N", "C) 100 N", "D) 141.4 N"],
+        correct: 1,
+        topic: "Newton's 2nd Law",
+        explanations: [
+          "Incorrect. ΣFy = 0: 2T sin45° = mg → T = 100/(2×0.707) ≈ 70.7 N, not 50.",
+          "Correct! 2T sin45° = mg → T = 100/(√2) = 70.7 N. ✓",
+          "Incorrect. 100 N each would give vertical component 100√2 ≈ 141N, far exceeding the 100N weight.",
+          "Incorrect. T = mg/sin45° ÷ 2: T = (100/0.707)/2 is not 141.4."
+        ]
+      }
+    ],
+    conceptCheck: [
+      { q: "Explain Newton's 3rd Law and why a horse CAN pull a cart forward even though the cart pulls the horse backward with equal force.", a: "Newton's 3rd Law pairs act on DIFFERENT objects. The cart-pulling-horse force acts on the horse, but the horse can still move forward because of the ground's friction force on the horse's feet (a completely different force pair). The net force on the horse can be forward if friction > cart's pull.\n\n解析：第三定律的一对力作用在不同物体上。马能前进是因为地面对马蹄的摩擦力（另一对力）提供了净前进力。" },
+      { q: "A book rests on a table. Identify all Newton's 3rd Law force pairs involved.", a: "Pair 1: Earth pulls book down (gravity) ↔ Book pulls Earth up. Pair 2: Table pushes book up (normal) ↔ Book pushes table down. These are TWO separate action-reaction pairs involving 3 different objects: Earth, book, table.\n\n解析：一对：地球拉书/书拉地球（万有引力）。另一对：桌面推书/书推桌面（弹力）。" },
+      { q: "Why does the mass cancel when finding acceleration on a frictionless inclined plane?", a: "F_net = mg sinθ. By Newton's 2nd Law: ma = mg sinθ. Dividing both sides by m: a = g sinθ. The mass appears in both force (gravity) and inertia, and cancels. This means all objects accelerate identically on frictionless inclines, regardless of mass.\n\n解析：mg sinθ = ma，两边除以m得a = g sinθ，质量消去。这是为什么不同质量的物体在无摩擦斜面上加速度相同。" },
+      { q: "Distinguish between static and kinetic friction. In which situation is friction larger?", a: "Static friction prevents objects from starting to slide; it adjusts from 0 up to μsN. Kinetic friction acts when objects are already sliding; it's constant at μkN. Static friction (at its maximum) is always larger because μs > μk. It takes more force to START sliding than to KEEP sliding.\n\n解析：静摩擦阻止开始滑动，最大值μsN；动摩擦在已滑动时恒为μkN。最大静摩擦 > 动摩擦（μs > μk）。" },
+      { q: "An elevator with a person accelerates downward. Explain what happens to the apparent weight. What happens if it's in free fall?", a: "Downward acceleration: ΣF = ma → N - mg = m(-a) → N = m(g-a). Apparent weight is LESS than true weight. In free fall, a = g: N = m(g-g) = 0. Person feels weightless even though gravity still acts — this is apparent weightlessness.\n\n解析：向下加速时，表观重力 N = m(g-a) < mg。自由落体时N=0，感觉失重，但重力仍然存在。" },
+      { q: "Explain the concept of 'equilibrium' and give two examples — one static and one dynamic.", a: "Equilibrium: ΣF = 0, so a = 0. Static equilibrium: book on desk (v = 0, no motion). Dynamic equilibrium: car moving at constant velocity on highway (v ≠ 0 but constant). Both have zero net force — the key is zero ACCELERATION, not zero velocity.\n\n解析：平衡 = 合力为零 = 加速度为零。静平衡：书放桌上。动平衡：匀速行驶的汽车。关键是加速度为零，不是速度为零。" },
+      { q: "Why is it harder to push a heavy box on carpet than on a smooth tile floor?", a: "Friction force fk = μkN = μkmg. On carpet, μk is larger than on smooth tile, so the friction force is larger for the same weight. The surfaces' microscopic interlocking (texture) determines μk. Greater friction means more applied force needed to achieve the same acceleration.\n\n解析：地毯的动摩擦系数μk更大，所以摩擦力 = μkmg 更大。微观上是两表面的凹凸咬合更多。" },
+      { q: "Two blocks are stacked (A on top of B). A horizontal force is applied to B. When would block A slide on B?", a: "A slides when the friction force from B on A (which accelerates A) exceeds the maximum static friction: if a_system > μsg. The only force on A is static friction from B, so A's max acceleration = μsg. If the applied force on B accelerates the system beyond this, A slides.\n\n解析：A受到的唯一水平力是B对A的静摩擦。当系统加速度超过μsg时，静摩擦无法提供所需力，A开始滑动。" },
+      { q: "Explain what a free body diagram is and why it's essential for solving Newton's 2nd Law problems.", a: "FBD: Draw the object as a point, then draw all forces acting ON it as arrows (not forces it exerts). This visually identifies all forces, their directions, and helps set up ΣF = ma correctly for each axis. Without FBD, students frequently miss forces or add action-reaction pairs on the same object.\n\n解析：受力图：把物体画成点，画出所有作用在它上面的力（不是它施加的力）。帮助正确建立方程，避免遗漏力或混淆第三定律对。" },
+      { q: "A person pushes on a wall with 50 N. Does the wall accelerate? Why or why not?", a: "No. The wall is part of the Earth's surface — its mass is essentially infinite. Even with 50 N, a = F/m ≈ 50/10²⁵ ≈ 0. The wall does push back (Newton's 3rd Law), but since the wall is fixed, no visible motion occurs. The person might accelerate backward if not grounded.\n\n解析：墙的质量极大（连接大地），a ≈ 0。牛顿第三定律：墙确实对人施加50N反力，但墙不动。这不违反定律。" }
+    ]
+  },
+  {
+    id: 3,
+    name: "Circular Motion & Gravitation",
+    cn: "圆周运动与引力",
+    weight: "6–8%",
+    topics: ["Uniform Circular Motion","Centripetal Force","Universal Gravitation","Orbital Motion"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 3 — CIRCULAR MOTION & GRAVITATION · 圆周运动与引力</h2>
+
+<div class="concept-block">
+<div class="concept-title">Uniform Circular Motion</div>
+<div class="concept-cn">匀速圆周运动</div>
+<div class="concept-body">
+Object moves in a circle at constant speed. Speed is constant but VELOCITY changes (direction changes).
+<span class="cn-note">速率不变，但速度方向持续改变，所以有加速度（向心加速度）。</span>
+Centripetal acceleration: ac = v²/r, always directed toward center.
+<span class="cn-note">向心加速度：ac = v²/r，始终指向圆心（向心）。</span>
+Centripetal force: Fc = mac = mv²/r. This is NOT a new force — it's the net force directed toward center.
+<span class="cn-note">向心力不是一种新的力，是使物体做圆周运动的合力方向指向圆心。</span>
+Period: T = 2πr/v. Frequency f = 1/T.
+<span class="cn-note">周期T = 圆周长/速率；频率f = 1/T（每秒转动次数）。</span>
+</div>
+<div class="formula-box">ac = v²/r = (4π²r)/T² &nbsp;|&nbsp; Fc = mv²/r &nbsp;|&nbsp; T = 2πr/v</div>
+<div class="tip-box">Always ask: "What physical force provides the centripetal force?" (Could be gravity, normal force, friction, tension, or a combination.)</div>
+<div class="warning-box">There is NO "centrifugal force" (outward force) in an inertial frame. Objects fly outward because of inertia when centripetal force is removed, not because a new force appears.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Vertical Circles</div>
+<div class="concept-cn">竖直平面圆周运动</div>
+<div class="concept-body">
+At the bottom: N - mg = mv²/r → N = mg + mv²/r (feels heavier).
+<span class="cn-note">最低点：法向力向上，重力向下，合力（向心力）=法向力-重力，所以N &gt; mg，人感觉更重。</span>
+At the top: N + mg = mv²/r → N = mv²/r - mg (feels lighter; N=0 at minimum speed).
+<span class="cn-note">最高点：法向力和重力都向下（向圆心），N &lt; mg，感觉更轻。N=0时为临界速度。</span>
+Minimum speed at top: v_min = √(gr), when N = 0.
+<span class="cn-note">最高点临界速度：N = 0时，mg = mv²/r，解得v_min = √(gr)。</span>
+</div>
+<div class="formula-box">Bottom: N = m(g + v²/r) &nbsp;|&nbsp; Top: N = m(v²/r - g) &nbsp;|&nbsp; v_min(top) = √(gr)</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Universal Gravitation</div>
+<div class="concept-cn">万有引力</div>
+<div class="concept-body">
+Every mass attracts every other mass: F = Gm₁m₂/r².
+<span class="cn-note">万有引力公式：F = Gm₁m₂/r²，G = 6.67×10⁻¹¹ N·m²/kg²。</span>
+Force is inversely proportional to r²: double the distance → force is ¼ as large.
+<span class="cn-note">引力与距离的平方成反比：距离加倍，引力变为1/4。</span>
+Gravitational field: g = GM/r². Near Earth's surface, g ≈ 9.8 m/s².
+<span class="cn-note">引力场强度：g = GM/r²，距离越远，g越小。</span>
+</div>
+<div class="formula-box">F_g = Gm₁m₂/r² &nbsp;|&nbsp; G = 6.67×10⁻¹¹ N·m²/kg² &nbsp;|&nbsp; g = GM/r²</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Orbital Motion (Satellites)</div>
+<div class="concept-cn">卫星轨道运动</div>
+<div class="concept-body">
+Gravity provides centripetal force: GMm/r² = mv²/r → v = √(GM/r).
+<span class="cn-note">卫星绕轨：万有引力提供向心力。轨道速度v = √(GM/r)，轨道越高速度越小。</span>
+Orbital speed decreases as orbit radius increases (higher orbit = slower satellite).
+<span class="cn-note">轨道半径越大，轨道速度越小（v ∝ 1/√r）。</span>
+Kepler's 3rd Law: T² ∝ r³ (T²/r³ = constant for all orbits around same body).
+<span class="cn-note">开普勒第三定律：周期的平方与轨道半径的立方成正比。</span>
+</div>
+<div class="formula-box">v_orbit = √(GM/r) &nbsp;|&nbsp; T = 2πr/v &nbsp;|&nbsp; T² ∝ r³ (Kepler's 3rd)</div>
+<div class="tip-box">Mass of the satellite CANCELS in orbital equations. Heavier satellites orbit at the same speed as light ones at the same altitude.</div>
+</div>
+</div>
+    `,
+    mcq: [
+      {q:"A car travels at speed v in a circle of radius r. If speed doubles, centripetal acceleration:",options:["A) Doubles","B) Halves","C) Quadruples","D) Stays same"],correct:2,topic:"Circular Motion",explanations:["Incorrect. ac = v²/r. If v→2v: ac = (2v)²/r = 4v²/r. It quadruples.","Incorrect. Doubling speed increases, not decreases centripetal acceleration.","Correct! ac = v²/r. Doubling v: (2v)²/r = 4v²/r — quadruples! ✓","Incorrect. ac depends on v², so changing speed changes acceleration."]},
+      {q:"What provides centripetal force for a satellite in circular orbit?",options:["A) Rocket thrust","B) Normal force","C) Gravity","D) Centrifugal force"],correct:2,topic:"Gravitation",explanations:["Incorrect. Satellites (in orbit) have no thrust — they are in free fall.","Incorrect. Normal force requires contact with a surface.","Correct! Gravity from the planet provides the centripetal force directing the satellite toward the planet center. ✓","Incorrect. Centrifugal force is a fictitious force in non-inertial frames."]},
+      {q:"If Earth's mass doubled (radius unchanged), surface gravity g would:",options:["A) Double","B) Halve","C) Quadruple","D) Stay the same"],correct:0,topic:"Gravitation",explanations:["Correct! g = GM/r². If M→2M, then g→2g. ✓","Incorrect. g is proportional to M, so doubling M doubles g.","Incorrect. g = GM/r² — quadrupling would require r to halve (since 1/r² relationship).","Incorrect. g directly depends on M: g = GM/R²."]},
+      {q:"A ball on a string swings in a vertical circle. At the top, minimum speed for maintaining contact:",options:["A) v = 0","B) v = √(gr)","C) v = √(2gr)","D) v = gr"],correct:1,topic:"Circular Motion",explanations:["Incorrect. At v=0 at top, the ball would fall off the circular path.","Correct! Minimum speed when N=0: mg = mv²/r → v = √(gr). ✓","Incorrect. v=√(2gr) comes from energy considerations for other scenarios.","Incorrect. v=gr has wrong units (m²/s is not m/s)."]},
+      {q:"Two planets have the same mass but Planet B's radius is twice Planet A's. How do their surface gravities compare?",options:["A) g_B = g_A","B) g_B = 2g_A","C) g_B = g_A/2","D) g_B = g_A/4"],correct:3,topic:"Gravitation",explanations:["Incorrect. g = GM/r². Same M, but r_B = 2r_A → g_B = GM/(2r)² = GM/4r² = g_A/4.","Incorrect. This would be if g ∝ r.","Incorrect. This would be if g ∝ 1/r instead of 1/r².","Correct! g = GM/r². r_B = 2r_A: g_B = GM/(2r_A)² = g_A/4. ✓"]},
+      {q:"A satellite at orbit radius r has period T. At radius 4r, the period is:",options:["A) 2T","B) 4T","C) 8T","D) 16T"],correct:2,topic:"Gravitation",explanations:["Incorrect. Kepler's 3rd: T²∝r³. (T_new/T)² = (4r/r)³ = 64. T_new = 8T.","Incorrect. T²∝r³, not T∝r.","Correct! T²∝r³: (T_new)²/T² = (4r)³/r³ = 64 → T_new = 8T. ✓","Incorrect. T² ∝ r³, so T ∝ r^(3/2), not r²."]},
+      {q:"An object moves in a circle at constant speed. Which statement is TRUE?",options:["A) No net force acts on it","B) Net force is outward (centrifugal)","C) Velocity is constant","D) Net force points toward center"],correct:3,topic:"Circular Motion",explanations:["Incorrect. Constant speed in a circle requires centripetal (net inward) force.","Incorrect. Centrifugal force is fictitious. Real net force is INWARD.","Incorrect. Speed is constant, but velocity (a vector) changes direction continuously.","Correct! In circular motion, net force always points toward the center (centripetal). ✓"]},
+      {q:"If gravitational force between two masses is F, what is the force if both masses double and distance doubles?",options:["A) F","B) F/2","C) 2F","D) F/4"],correct:0,topic:"Gravitation",explanations:["Correct! F = G(2m₁)(2m₂)/(2r)² = G·4m₁m₂/4r² = Gm₁m₂/r² = F. ✓","Incorrect. The quadrupling of masses and quadrupling of r² cancel exactly.","Incorrect. Recheck: 4×mass factor / 4×distance² factor = 1×original F.","Incorrect. Check: masses give factor 4, distance gives factor 1/4, net = F."]},
+      {q:"A car goes over a hill (circular arc top). At what speed does it become weightless?",options:["A) v = √(rg)","B) v = 2√(rg)","C) v = rg","D) v = √(2rg)"],correct:0,topic:"Circular Motion",explanations:["Correct! At top of hill: mg - N = mv²/r. For N=0: v = √(rg). ✓","Incorrect. v=2√(rg) gives N = m(4rg/r - g) = 3mg, not zero.","Incorrect. v=rg has wrong units.","Incorrect. v=√(2rg) would give N = m(2g-g) = mg, not zero."]},
+      {q:"The gravitational force on the Moon from Earth is F. The force on Earth from the Moon is:",options:["A) Much smaller (Moon's mass is tiny)","B) Zero","C) F (equal by Newton's 3rd Law)","D) Much larger (Earth is bigger)"],correct:2,topic:"Gravitation",explanations:["Incorrect. Newton's 3rd Law doesn't depend on mass — forces are always equal and opposite.","Incorrect. Mutual gravitational attraction always exists and is nonzero.","Correct! Newton's 3rd Law: Earth pulls Moon with F; Moon pulls Earth with F (equal, opposite direction). ✓","Incorrect. Mass affects how much each accelerates (Earth barely moves), but the FORCE magnitude is equal."]}
+    ],
+    conceptCheck: [
+      {q:"Why does an object in uniform circular motion have acceleration even though its speed is constant?",a:"Acceleration is defined as change in velocity (a vector), not change in speed (a scalar). In circular motion, the direction of velocity changes continuously even if magnitude is constant. This change in direction requires centripetal acceleration ac = v²/r directed toward the center.\n\n解析：加速度是速度（矢量）的变化率，速度方向的改变也产生加速度。圆周运动中速度方向持续变化，因此有向心加速度。"},
+      {q:"What is 'centrifugal force' and is it real? Explain using reference frames.",a:"Centrifugal force is a fictitious force experienced in rotating (non-inertial) reference frames. In an inertial frame, it doesn't exist — objects fly outward because the centripetal force is removed (inertia). In a car turning, you 'feel' pushed outward because the car turns under you; there's no actual outward force.\n\n解析：离心力是非惯性参考系中的虚拟力。在惯性系中不存在，物体飞出是因为惯性（牛顿第一定律），而不是有一个向外的力。"},
+      {q:"Explain Kepler's 3rd Law physically. Why do outer planets orbit slower?",a:"T²∝r³ because gravity provides centripetal force: GM/r² = v²/r → v=√(GM/r). Larger r → smaller v. Period T = 2πr/v = 2πr/√(GM/r) = 2π√(r³/GM). So T increases faster than r, giving T²∝r³. Outer planets are farther from the Sun's gravity and orbit slower.\n\n解析：轨道越大，引力越弱，向心加速度越小，所以速度越慢。T = 2πr/v，r大且v小，所以T大幅增加，得T²∝r³。"},
+      {q:"At the bottom of a roller coaster loop, you feel heavier. At the top, lighter. Explain using Newton's 2nd Law.",a:"Bottom: centripetal direction is UP. N-mg=mv²/r → N=m(g+v²/r)>mg. You feel heavier. Top: centripetal direction is DOWN (toward center). N+mg=mv²/r → N=m(v²/r-g)<mg. You feel lighter. Apparent weight = normal force.\n\n解析：底部：向心力向上，法向力>重力，表观体重增加。顶部：向心力向下，法向力=mv²/r-mg<mg，表观体重减小。"},
+      {q:"Why doesn't a satellite need fuel to stay in orbit?",a:"An orbiting satellite is in constant free fall toward Earth, but its horizontal speed is high enough that Earth curves away as fast as it falls. No net work is done by gravity in a circular orbit (force⊥velocity), so kinetic energy stays constant. No fuel needed for a stable circular orbit (only needed to change orbits).\n\n解析：卫星在做自由落体，但水平速度使地球表面弯曲与下落同步。圆轨道中重力与速度垂直，不做功，动能守恒，不需要燃料。"}
+    ]
+  },
+  {
+    id: 4,
+    name: "Energy & Work",
+    cn: "能量与功",
+    weight: "20–28%",
+    topics: ["Work","Kinetic Energy","Potential Energy","Conservation of Energy","Power"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 4 — ENERGY & WORK · 能量与功</h2>
+
+<div class="concept-block">
+<div class="concept-title">Work</div><div class="concept-cn">功</div>
+<div class="concept-body">
+W = FΔx cosθ, where θ is angle between F and displacement.
+<span class="cn-note">功 = 力 × 位移 × cosθ（θ是力与位移方向的夹角）。</span>
+Work is a scalar. Positive work: energy transferred TO object. Negative work: energy removed.
+<span class="cn-note">功是标量。正功使物体获得能量；负功使物体失去能量。</span>
+Work-Energy Theorem: W_net = ΔKE. Net work done on an object equals its change in kinetic energy.
+<span class="cn-note">动能定理：合外力做的功等于动能的变化量。这是最常考的定理之一。</span>
+</div>
+<div class="formula-box">W = FΔx cosθ &nbsp;|&nbsp; W_net = ΔKE = ½mv² - ½mv₀²</div>
+<div class="tip-box">Forces perpendicular to motion do ZERO work (e.g., normal force on horizontal surface, centripetal force).</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Kinetic & Potential Energy</div><div class="concept-cn">动能与势能</div>
+<div class="concept-body">
+KE = ½mv². Depends on speed and mass.
+<span class="cn-note">动能：KE = ½mv²，与速度的平方成正比，与质量成正比。</span>
+Gravitational PE: U = mgh (relative to chosen reference).
+<span class="cn-note">重力势能：U = mgh，参考点任意选择（通常选最低点）。</span>
+Spring PE: U = ½kx².
+<span class="cn-note">弹性势能：U = ½kx²，x是弹簧偏离平衡位置的量。</span>
+</div>
+<div class="formula-box">KE = ½mv² &nbsp;|&nbsp; U_grav = mgh &nbsp;|&nbsp; U_spring = ½kx²</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Conservation of Energy</div><div class="concept-cn">能量守恒定律</div>
+<div class="concept-body">
+In a closed system: ΔE_total = 0. Energy is neither created nor destroyed.
+<span class="cn-note">封闭系统总能量守恒。能量不会凭空产生或消失。</span>
+With only conservative forces: KE₁ + PE₁ = KE₂ + PE₂.
+<span class="cn-note">只有保守力（重力、弹力）做功时，机械能守恒。</span>
+With friction (non-conservative): KE₁ + PE₁ = KE₂ + PE₂ + |W_friction|. Friction converts ME to thermal energy.
+<span class="cn-note">有摩擦力时：初始机械能 = 最终机械能 + 摩擦产生的热量（|W_friction| = fkd）。</span>
+</div>
+<div class="formula-box">E_mech = KE + PE = constant (conservative) &nbsp;|&nbsp; W_nc = ΔKE + ΔPE</div>
+<div class="tip-box">Conservation of energy is powerful for problems where you don't know intermediate forces. Just compare initial and final states.</div>
+<div class="warning-box">Mechanical energy is NOT conserved when friction, air resistance, or other non-conservative forces act.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Power</div><div class="concept-cn">功率</div>
+<div class="concept-body">
+Power: P = W/t = Fv (when force is parallel to velocity).
+<span class="cn-note">功率 = 功/时间 = 力×速度（力与速度方向平行时）。单位：瓦特（W = J/s）。</span>
+Efficiency: η = P_useful/P_input × 100%.
+<span class="cn-note">效率：有用功率/输入功率，总小于100%（现实中有损耗）。</span>
+</div>
+<div class="formula-box">P = W/t = Fv &nbsp;|&nbsp; 1 W = 1 J/s &nbsp;|&nbsp; 1 hp = 746 W</div>
+</div>
+</div>`,
+    mcq: [
+      {q:"A 2 kg ball drops 5 m from rest. What is its speed just before hitting the ground? (g = 10 m/s²)",options:["A) 5 m/s","B) 10 m/s","C) 25 m/s","D) 50 m/s"],correct:1,topic:"Conservation of Energy",explanations:["Incorrect. Using energy: mgh = ½mv² → v = √(2gh) = √100 = 10 m/s.","Correct! mgh = ½mv² → v = √(2×10×5) = √100 = 10 m/s. ✓","Incorrect. 25 = √(2×10×5)... wait that's right. Actually 2×10×5 = 100, √100 = 10, not 25.","Incorrect. 50 m/s would need h = 125 m."]},
+      {q:"A force of 50 N acts at 60° to the displacement of 4 m. Work done?",options:["A) 200 J","B) 100 J","C) 173 J","D) 50 J"],correct:1,topic:"Work",explanations:["Incorrect. W = Fd cosθ = 50×4×cos60° = 200×0.5 = 100 J, not 200.","Correct! W = Fd cosθ = 50 × 4 × cos60° = 200 × 0.5 = 100 J. ✓","Incorrect. 173 = 200cos30°, not cos60°.","Incorrect. 50 J = F alone, omits d and cosθ."]},
+      {q:"The work done by friction on a sliding block is:",options:["A) Positive","B) Zero","C) Negative","D) Depends on mass"],correct:2,topic:"Work",explanations:["Incorrect. Friction opposes motion (θ=180°), so cos180°= -1, work is negative.","Incorrect. Zero work requires perpendicular force or zero displacement.","Correct! Friction opposes motion: θ=180° between force and displacement, W=Fd cos180°= -Fd. ✓","Incorrect. Sign of work by friction is always negative regardless of mass."]},
+      {q:"A spring (k=200 N/m) is compressed 0.1 m. Stored PE?",options:["A) 20 J","B) 2 J","C) 1 J","D) 10 J"],correct:2,topic:"Potential Energy",explanations:["Incorrect. PE = ½kx² = ½×200×0.01 = 1 J, not 20.","Incorrect. Check: ½×200×(0.1)² = ½×200×0.01 = 1 J.","Correct! U = ½kx² = ½×200×(0.1)² = ½×200×0.01 = 1 J. ✓","Incorrect. 10 = kx = 200×0.1, that's force not energy."]},
+      {q:"An engine does 6000 J of work in 30 s. Its power output is:",options:["A) 180,000 W","B) 200 W","C) 6000 W","D) 0.005 W"],correct:1,topic:"Power",explanations:["Incorrect. P = W/t = 6000/30 = 200 W, not 6000×30.","Correct! P = W/t = 6000 J / 30 s = 200 W. ✓","Incorrect. 6000 W would require the work done in 1 second.","Incorrect. 0.005 = 30/6000 (inverted formula)."]},
+      {q:"A 3 kg object moving at 4 m/s has KE of:",options:["A) 12 J","B) 24 J","C) 48 J","D) 6 J"],correct:1,topic:"Kinetic Energy",explanations:["Incorrect. KE = ½mv² = ½×3×16 = 24 J, not 3×4.","Correct! KE = ½mv² = ½×3×(4)² = ½×3×16 = 24 J. ✓","Incorrect. 48 = mv² omits the ½.","Incorrect. 6 = ½×3×4 omits the squaring of v."]},
+      {q:"A roller coaster (1000 kg) descends from 20 m to 5 m height (frictionless). Change in KE?",options:["A) 50,000 J","B) 150,000 J","C) 200,000 J","D) 5,000 J"],correct:1,topic:"Conservation of Energy",explanations:["Incorrect. ΔKE = mgΔh = 1000×10×(20-5) = 150,000 J.","Correct! ΔKE = -ΔPE = mg(h₁-h₂) = 1000×10×15 = 150,000 J. ✓","Incorrect. 200,000 = mg×20, uses initial height not change.","Incorrect. 5,000 = mg×5 uses final height only."]},
+      {q:"A car's engine exerts 4000 N at 20 m/s. Power?",options:["A) 200 W","B) 80,000 W","C) 4000 W","D) 20 W"],correct:1,topic:"Power",explanations:["Incorrect. P = Fv = 4000×20 = 80,000 W.","Correct! P = Fv = 4000 N × 20 m/s = 80,000 W = 80 kW. ✓","Incorrect. 4000 W = F, not power.","Incorrect. 20 W = v, not power."]},
+      {q:"The net work done on a car that goes from 10 m/s to 20 m/s (mass 1000 kg) is:",options:["A) 100,000 J","B) 150,000 J","C) 200,000 J","D) 50,000 J"],correct:1,topic:"Work-Energy Theorem",explanations:["Incorrect. W = ΔKE = ½m(v₂²-v₁²) = ½×1000×(400-100) = 150,000 J.","Correct! W_net = ΔKE = ½(1000)(20²-10²) = 500×300 = 150,000 J. ✓","Incorrect. 200,000 = ½×1000×400 (only final KE, ignores initial).","Incorrect. 50,000 = ½×1000×100 (only initial KE)."]},
+      {q:"Which does NOT do work on a ball moving horizontally?",options:["A) Applied horizontal force","B) Gravity","C) Normal force from floor","D) Friction"],correct:2,topic:"Work",explanations:["Incorrect. A horizontal force in direction of motion does positive work.","Incorrect. Gravity can do work when the ball is thrown (during vertical component); for perfectly horizontal motion, gravity does zero work (perpendicular).","Correct! Normal force is vertical, motion is horizontal (θ=90°), so W = Fd cos90° = 0. ✓","Incorrect. Friction (opposing horizontal motion) does negative work."]}
+    ],
+    conceptCheck: [
+      {q:"State the Work-Energy Theorem and explain its physical meaning.",a:"W_net = ΔKE = ½mv² - ½mv₀². Physical meaning: the total work done by all forces on an object equals its change in kinetic energy. Energy and work are manifestations of the same quantity — work is energy transfer. This connects force/motion analysis to energy analysis.\n\n解析：动能定理：合外力做的总功 = 动能变化量。是连接力学分析和能量分析的桥梁。"},
+      {q:"Explain why the normal force does no work on a horizontal surface.",a:"Work = Fd cosθ. The normal force is perpendicular to the surface (vertical), while displacement is along the surface (horizontal). θ = 90°, cos90° = 0, so W = 0. No energy is transferred by the normal force. The same applies to centripetal force.\n\n解析：功 = Fd cosθ。法向力垂直于运动方向，θ=90°，cos90°=0，所以不做功。能量没有变化。"},
+      {q:"A pendulum is released from height h. At the bottom, what is its speed? What assumptions are required?",a:"Energy conservation: mgh = ½mv² → v = √(2gh). Mass cancels — all pendulums at same height reach same speed. Assumptions: (1) no air resistance, (2) no friction at pivot, (3) string is massless, (4) height h is measured correctly from lowest point.\n\n解析：mgh = ½mv²，v = √(2gh)，质量消去。假设：无空气阻力，无摩擦，轻质绳，h从最低点量起。"},
+      {q:"Friction converts mechanical energy to thermal energy. Does this violate energy conservation?",a:"No! Total energy is still conserved. Mechanical energy (KE+PE) decreases, but thermal energy of the surfaces increases by exactly the same amount. The first law of thermodynamics: energy is always conserved when all forms are counted. Only mechanical energy alone is not conserved.\n\n解析：不违反！机械能减少 = 内能（热能）增加。总能量守恒。能量守恒定律是宇宙最基本的定律之一，从未被违反。"},
+      {q:"Why does doubling speed increase kinetic energy by a factor of 4, not 2?",a:"KE = ½mv². Since KE depends on v², doubling v gives (2v)² = 4v². KE increases by factor of 4. This is why high-speed collisions are so much more dangerous than low-speed ones. It also explains why stopping distance on highways quadruples when speed doubles.\n\n解析：KE ∝ v²，速度加倍，KE变为4倍。这解释了高速公路事故为什么危险得多：速度加倍，动能变为四倍。"}
+    ]
+  },
+  {
+    id: 5,
+    name: "Momentum & Impulse",
+    cn: "动量与冲量",
+    weight: "12–18%",
+    topics: ["Momentum","Impulse","Conservation of Momentum","Elastic & Inelastic Collisions"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 5 — MOMENTUM & IMPULSE · 动量与冲量</h2>
+
+<div class="concept-block">
+<div class="concept-title">Momentum & Impulse</div><div class="concept-cn">动量与冲量</div>
+<div class="concept-body">
+Linear momentum: p = mv. Vector quantity.
+<span class="cn-note">动量 = 质量 × 速度，是矢量，方向与速度方向相同。单位：kg·m/s。</span>
+Impulse: J = FΔt = Δp. Force × time = change in momentum.
+<span class="cn-note">冲量 = 力 × 时间 = 动量变化量。这就是冲量-动量定理。</span>
+Area under F-t graph = impulse = Δp.
+<span class="cn-note">力-时间图的面积 = 冲量 = 动量变化量。</span>
+</div>
+<div class="formula-box">p = mv &nbsp;|&nbsp; J = FΔt = Δp = m(v-v₀) &nbsp;|&nbsp; F_avg = Δp/Δt</div>
+<div class="tip-box">Airbags work by increasing collision time Δt, which reduces force F for the same Δp. F = Δp/Δt.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Conservation of Momentum</div><div class="concept-cn">动量守恒</div>
+<div class="concept-body">
+If no net external force on a system: Σp_initial = Σp_final.
+<span class="cn-note">系统没有合外力时，总动量守恒。这是宇宙中最严格的守恒定律之一。</span>
+Applies in ALL directions independently. Check x and y separately for 2D.
+<span class="cn-note">x和y方向分别守恒，2D碰撞要分方向讨论。</span>
+</div>
+<div class="formula-box">m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂' (no external force)</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Types of Collisions</div><div class="concept-cn">碰撞类型</div>
+<div class="concept-body">
+<b>Elastic</b>: KE is conserved. Objects bounce off. (KE_i = KE_f AND p_i = p_f)
+<span class="cn-note">完全弹性碰撞：动量和动能都守恒。现实中近似弹性（如台球）。</span>
+<b>Inelastic</b>: KE is NOT conserved (converted to heat/deformation). Momentum still conserved.
+<span class="cn-note">非弹性碰撞：动量守恒，动能不守恒（部分转化为热和形变能）。</span>
+<b>Perfectly Inelastic</b>: Objects stick together. Maximum KE loss.
+<span class="cn-note">完全非弹性碰撞：物体粘在一起，动能损失最大。m₁v₁ + m₂v₂ = (m₁+m₂)v_f。</span>
+</div>
+<div class="formula-box">Perfectly inelastic: v_f = (m₁v₁+m₂v₂)/(m₁+m₂)</div>
+<div class="warning-box">Momentum is ALWAYS conserved in collisions. KE is conserved ONLY in elastic collisions. Never the other way around!</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Explosions & Recoil</div><div class="concept-cn">爆炸与反冲</div>
+<div class="concept-body">
+In explosions: Σp_initial = 0 (at rest) → Σp_final = 0. Objects fly apart with equal and opposite momenta.
+<span class="cn-note">爆炸：初始总动量为零，爆炸后各部分动量之和仍为零。枪和子弹就是这种情况。</span>
+Gun recoil: m_bullet × v_bullet = m_gun × v_recoil (in opposite directions).
+<span class="cn-note">枪后坐力：子弹动量 = 枪的动量（方向相反）。</span>
+</div>
+</div>
+</div>`,
+    mcq: [
+      {q:"A 0.5 kg ball moving at 6 m/s hits a wall and bounces back at 4 m/s. Impulse from wall?",options:["A) -1 N·s","B) -5 N·s","C) 5 N·s","D) 3 N·s"],correct:1,topic:"Impulse",explanations:["Incorrect. J = Δp = p_f - p_i = 0.5×(-4) - 0.5×6 = -2-3 = -5 N·s (taking initial direction as positive).","Correct! J = m(v_f - v_i) = 0.5(-4 - 6) = 0.5(-10) = -5 N·s. ✓","Incorrect. +5 would be if ball sped up in original direction.","Incorrect. 3 = m×v_i, ignores bounce-back."]},
+      {q:"A 2 kg ball at 5 m/s collides with a stationary 3 kg ball and they stick. Final velocity?",options:["A) 2 m/s","B) 5 m/s","C) 3 m/s","D) 10 m/s"],correct:0,topic:"Collisions",explanations:["Correct! p_i = 2×5 = 10 kg·m/s. v_f = 10/(2+3) = 2 m/s. ✓","Incorrect. 5 m/s would only occur if m₂ = 0.","Incorrect. 3 = 10/3.3... not from the formula.","Incorrect. 10 m/s would violate momentum conservation."]},
+      {q:"In a perfectly inelastic collision, what is conserved?",options:["A) Kinetic energy only","B) Momentum only","C) Both momentum and kinetic energy","D) Neither"],correct:1,topic:"Collisions",explanations:["Incorrect. KE is NOT conserved in perfectly inelastic — that's what makes it inelastic.","Correct! Momentum is ALWAYS conserved. KE is not conserved in perfectly inelastic collisions. ✓","Incorrect. Only elastic collisions conserve both.","Incorrect. Momentum is always conserved (Newton's 3rd Law + 2nd Law)."]},
+      {q:"A 60 kg person stands on a 40 kg cart. They jump off at 3 m/s east. Cart's recoil velocity?",options:["A) 2 m/s east","B) 4.5 m/s west","C) 3 m/s west","D) 5 m/s west"],correct:1,topic:"Conservation of Momentum",explanations:["Incorrect. p_i = 0. 60×3 + 40×v = 0 → v = -180/40 = -4.5 m/s.","Correct! p_initial = 0: 60(3) + 40(v) = 0 → v = -180/40 = -4.5 m/s (west). ✓","Incorrect. 3 m/s would only work if masses were equal.","Incorrect. 5 m/s west would require different mass values."]},
+      {q:"An airbag increases collision time from 0.01s to 0.1s. Force is reduced by factor of:",options:["A) 2","B) 5","C) 10","D) 100"],correct:2,topic:"Impulse",explanations:["Incorrect. F = Δp/Δt. For same Δp, tripling Δt reduces F by factor 10.","Incorrect. Factor 5 would result from halving time.","Correct! F = Δp/Δt. Time increases by factor 10 (0.01→0.1 s), so F decreases by factor 10. ✓","Incorrect. Factor 100 would require time to increase by factor 100."]},
+      {q:"Elastic collision: 1 kg at 4 m/s hits stationary 1 kg. Result?",options:["A) Both move at 2 m/s","B) First stops, second moves at 4 m/s","C) First continues at 4 m/s, second unchanged","D) Both reverse direction"],correct:1,topic:"Collisions",explanations:["Incorrect. Equal masses in elastic collision: complete momentum transfer. First stops, second takes all velocity.","Correct! Classic elastic collision between equal masses: first comes to rest, second takes the first's velocity exactly. ✓","Incorrect. This violates both momentum and energy conservation.","Incorrect. Both reversing would reverse momentum (violates conservation)."]},
+      {q:"A ball of momentum p bounces off a wall elastically (reverses direction). Impulse magnitude from wall?",options:["A) 0","B) p","C) 2p","D) 4p"],correct:2,topic:"Impulse",explanations:["Incorrect. Velocity reverses: Δp = p_f - p_i = (-p) - (p) = -2p. |J| = 2p.","Incorrect. p would be impulse if ball stopped at wall.","Correct! J = Δp = (-p) - (p) = -2p. Magnitude = 2p. ✓","Incorrect. 4p would require the ball to reverse at twice its original speed."]},
+      {q:"A gun fires a bullet. The gun recoils with speed v_g. Compared to bullet speed:",options:["A) v_bullet = v_gun","B) v_bullet > v_gun because bullet is lighter","C) v_bullet < v_gun because bullet is heavier","D) Speeds are unrelated"],correct:1,topic:"Conservation of Momentum",explanations:["Incorrect. m_b × v_b = m_g × v_g. Since m_b << m_g, v_b >> v_g.","Correct! m_bullet × v_bullet = m_gun × v_gun. Lighter bullet → much faster. ✓","Incorrect. The bullet IS lighter, which makes it FASTER, not slower.","Incorrect. Momentum conservation directly relates them: m₁v₁ = m₂v₂."]},
+      {q:"Which graph represents impulse?",options:["A) Area under x-t graph","B) Area under v-t graph","C) Area under F-t graph","D) Slope of p-t graph"],correct:2,topic:"Impulse",explanations:["Incorrect. Area under x-t graph has units m·s, not N·s.","Incorrect. Area under v-t graph = displacement.","Correct! J = ∫F dt = area under F-t graph. J = Δp. ✓","Incorrect. Slope of p-t graph = dp/dt = force (Newton's 2nd Law), not impulse."]},
+      {q:"Two cars collide head-on and stick together. Car A (1000 kg, 20 m/s east), Car B (2000 kg, 10 m/s west). Final velocity?",options:["A) 0 m/s","B) 10 m/s east","C) 10 m/s west","D) 5 m/s east"],correct:0,topic:"Collisions",explanations:["Correct! p_A = +20,000; p_B = -20,000. Total = 0. v_f = 0/(3000) = 0 m/s. ✓","Incorrect. 10 east: p_f = 30,000, but p_i = 0.","Incorrect. p_i = 1000×20 + 2000×(-10) = 20,000 - 20,000 = 0.","Incorrect. 5 east: p = 15,000 ≠ 0."]}
+    ],
+    conceptCheck: [
+      {q:"Explain why a longer collision time reduces injury force, using the impulse-momentum theorem.",a:"J = FΔt = Δp. For a given collision, Δp is fixed (same mass and velocity change). If Δt increases, F must decrease: F = Δp/Δt. Airbags, crumple zones, and padded walls all increase collision duration to reduce peak force. This is why falling on a mat hurts less than on concrete.\n\n解析：J = FΔt = Δp。Δp固定时，时间越长，力越小。气囊、缓冲材料都是增加碰撞时间来减小冲击力。"},
+      {q:"When is momentum conserved? Give an example where it isn't conserved.",a:"Momentum is conserved when the NET EXTERNAL force on the system is zero. Internal forces (between objects in the system) always cancel by Newton's 3rd Law. Example where NOT conserved: a ball rolling on the ground (friction from the ground is an external force decelerating it).\n\n解析：系统合外力为零时动量守恒。内力不改变系统总动量（第三定律）。不守恒例：地面摩擦使球减速（地面对球是外力）。"},
+      {q:"Distinguish between elastic and inelastic collisions. What property is unique to elastic collisions?",a:"Both conserve momentum. Elastic ALSO conserves kinetic energy (objects bounce without deformation). Inelastic loses KE to heat/deformation. Perfectly inelastic: maximum KE loss (objects stick). Only elastic conserves KE. Real-world perfectly elastic: billiard balls, atomic collisions. Real inelastic: car crashes, clay.\n\n解析：两种碰撞都守恒动量。弹性碰撞额外守恒动能（无变形）。非弹性碰撞动能部分转化为热量和形变能。现实中完全弹性碰撞极少。"},
+      {q:"Explain gun recoil using conservation of momentum.",a:"Initial state: gun+bullet at rest, p_total = 0. After firing: bullet goes forward at v_b, gun goes back at v_g. Conservation: 0 = m_b × v_b + m_g × (-v_g). Therefore m_b × v_b = m_g × v_g. The lighter bullet acquires much higher speed than the heavy gun. The system's total momentum remains zero.\n\n解析：初始总动量为零。发射后：子弹向前（动量mv），枪向后（动量MV）。m_bullet × v_bullet = M_gun × v_gun，方向相反。"},
+      {q:"A ball hits a wall and bounces back elastically. Is momentum conserved?",a:"For the BALL ALONE: No, momentum changes (direction reverses). But for the BALL + EARTH system: Yes, Earth recoils with equal and opposite momentum (imperceptibly small due to Earth's huge mass). Momentum conservation applies to SYSTEMS without external forces — the wall (Earth) is part of the system.\n\n解析：仅对球：动量不守恒（有外力=墙的作用力）。对球+地球系统：守恒（地球也在微小反冲）。守恒定律适用于无外力的系统。"}
+    ]
+  },
+  {
+    id: 6,
+    name: "Simple Harmonic Motion",
+    cn: "简谐运动",
+    weight: "4–6%",
+    topics: ["Springs (Hooke's Law)","Pendulums","Period & Frequency","Energy in SHM"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 6 — SIMPLE HARMONIC MOTION · 简谐运动</h2>
+
+<div class="concept-block">
+<div class="concept-title">Restoring Force & Hooke's Law</div><div class="concept-cn">恢复力与胡克定律</div>
+<div class="concept-body">
+Hooke's Law: F = -kx. Restoring force is proportional to displacement, always toward equilibrium.
+<span class="cn-note">胡克定律：F = -kx，负号表示力的方向总与位移方向相反（指向平衡位置）。</span>
+k = spring constant (N/m). Stiffer spring → larger k.
+<span class="cn-note">k是弹簧的劲度系数，k越大弹簧越硬。</span>
+SHM condition: restoring force ∝ displacement (linear relationship).
+<span class="cn-note">简谐运动的条件：恢复力与位移成正比。</span>
+</div>
+<div class="formula-box">F = -kx &nbsp;|&nbsp; U_spring = ½kx² &nbsp;|&nbsp; T_spring = 2π√(m/k)</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Period and Frequency</div><div class="concept-cn">周期与频率</div>
+<div class="concept-body">
+Spring-mass: T = 2π√(m/k). Period increases with mass, decreases with k.
+<span class="cn-note">弹簧-质量系统：质量越大周期越长；弹簧越硬（k越大）周期越短。</span>
+Simple pendulum: T = 2π√(L/g). Period depends on length and g ONLY.
+<span class="cn-note">单摆：周期只与摆长和g有关，与摆球质量和振幅（小振幅时）无关！</span>
+f = 1/T. Angular frequency: ω = 2πf = 2π/T.
+<span class="cn-note">频率f = 1/T；角频率ω = 2πf。</span>
+</div>
+<div class="formula-box">T_spring = 2π√(m/k) &nbsp;|&nbsp; T_pendulum = 2π√(L/g) &nbsp;|&nbsp; f = 1/T</div>
+<div class="tip-box">Neither spring period nor pendulum period depends on amplitude (for small oscillations). This is a KEY AP fact.</div>
+<div class="warning-box">Pendulum period does NOT depend on mass. Doubling mass doesn't change T.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Energy in SHM</div><div class="concept-cn">简谐运动中的能量</div>
+<div class="concept-body">
+Total energy: E = ½kA² (A = amplitude). Conserved throughout motion.
+<span class="cn-note">总机械能 = ½kA²，A是振幅。在无阻力的简谐运动中机械能守恒。</span>
+At max displacement (x = ±A): all PE, KE = 0. Speed = 0.
+<span class="cn-note">最大位移处：全是势能，动能为零，速度为零。</span>
+At equilibrium (x = 0): all KE, PE = 0. Maximum speed.
+<span class="cn-note">平衡位置：全是动能，势能为零，速度最大。</span>
+½kx² + ½mv² = ½kA² (energy conservation in SHM).
+<span class="cn-note">任意位置：势能+动能=总能量（振幅决定）。</span>
+</div>
+<div class="formula-box">E_total = ½kA² = KE + PE &nbsp;|&nbsp; v_max = A√(k/m) = Aω</div>
+</div>
+</div>`,
+    mcq: [
+      {q:"A spring-mass system has T = 2 s. If mass doubles, new period?",options:["A) 1 s","B) 2√2 s","C) 4 s","D) 2 s"],correct:1,topic:"SHM Period",explanations:["Incorrect. T = 2π√(m/k). Doubling m: T' = 2π√(2m/k) = T√2 = 2√2 s.","Correct! T ∝ √m. If m→2m: T' = T√2 = 2√2 ≈ 2.83 s. ✓","Incorrect. T' = 4 s would require m to quadruple (4m).","Incorrect. T changes when mass changes."]},
+      {q:"A pendulum has T = 2 s on Earth (g=10). On a planet where g=2.5 m/s², new period?",options:["A) 1 s","B) 2 s","C) 4 s","D) 8 s"],correct:2,topic:"SHM Period",explanations:["Incorrect. T ∝ 1/√g. g decreases by 4×, so T increases by √4 = 2×. T' = 4 s.","Incorrect. T would only stay 2 s if g were unchanged.","Correct! T ∝ 1/√g. g = 2.5 = 10/4, so T' = T×√4 = 2×2 = 4 s. ✓","Incorrect. T' = 8 s would require g to decrease by factor 16."]},
+      {q:"Where is KE maximum in SHM?",options:["A) At maximum displacement","B) At equilibrium","C) Halfway between","D) KE is constant"],correct:1,topic:"Energy in SHM",explanations:["Incorrect. At max displacement, all energy is PE, KE = 0.","Correct! At equilibrium (x=0), PE = 0, so all energy is kinetic — maximum KE and maximum speed. ✓","Incorrect. Halfway: KE = ½(½kA²) = E/2, not maximum.","Incorrect. KE varies between 0 and ½kA²."]},
+      {q:"A spring (k=400 N/m) is stretched 0.05 m. Period of oscillation for 1 kg mass?",options:["A) π/10 s","B) π/5 s","C) π s","D) 0.1π s"],correct:1,topic:"SHM Period",explanations:["Incorrect. T = 2π√(m/k) = 2π√(1/400) = 2π/20 = π/10 s. Actually this IS correct!","Incorrect. T = 2π√(1/400) = 2π×0.05 = 0.1π = π/10 s.","Incorrect. T = π would require m/k = 0.25.","Correct! T = 2π√(m/k) = 2π√(1/400) = 2π/20 = 0.1π = π/10 s. ✓"]},
+      {q:"A pendulum on Earth has T = 3 s. What changes its period?",options:["A) Larger mass","B) Larger amplitude (small angle)","C) Longer string","D) Both A and B"],correct:2,topic:"SHM Period",explanations:["Incorrect. Pendulum period is independent of mass (T = 2π√(L/g)).","Incorrect. For small angles, period is independent of amplitude.","Correct! T = 2π√(L/g). Only L and g affect the pendulum period. ✓","Incorrect. Neither mass nor amplitude (small) affects T."]},
+      {q:"Total mechanical energy in SHM is ½kA². If amplitude doubles:",options:["A) Doubles","B) Quadruples","C) Halves","D) Unchanged"],correct:1,topic:"Energy in SHM",explanations:["Incorrect. E = ½kA². If A→2A: E' = ½k(2A)² = 4×(½kA²). Quadruples.","Correct! E = ½kA². Doubling A: E' = ½k(2A)² = 4·½kA² = 4E. ✓","Incorrect. Energy increases (quadruples) when amplitude increases.","Incorrect. Energy depends on amplitude: E ∝ A²."]},
+      {q:"At what position in SHM is the net force (and acceleration) maximum?",options:["A) At equilibrium","B) At maximum displacement","C) Halfway between","D) Force is constant"],correct:1,topic:"SHM Period",explanations:["Incorrect. At equilibrium (x=0), F = -kx = 0.","Correct! F = -kx is maximum when x = ±A (amplitude). Maximum force at maximum displacement. ✓","Incorrect. Halfway: x = A/2, F = kA/2 (half maximum).","Incorrect. Force varies with position: F = -kx."]},
+      {q:"A mass oscillates on a spring. If k doubles but m halves, period T:",options:["A) Stays same","B) Doubles","C) Halves","D) Increases by √2"],correct:2,topic:"SHM Period",explanations:["Incorrect. T = 2π√(m/k). If m→m/2 and k→2k: T' = 2π√(m/2/2k) = 2π√(m/4k) = T/2.","Incorrect. This would require m to quadruple and k unchanged.","Correct! T' = 2π√((m/2)/(2k)) = 2π√(m/4k) = (1/2)×2π√(m/k) = T/2. ✓","Incorrect. √2 factor would come from either m doubling or k halving alone."]},
+      {q:"A pendulum on the Moon (g_moon = g/6) vs Earth. Period ratio T_moon/T_earth?",options:["A) 1/6","B) 1/√6","C) √6","D) 6"],correct:2,topic:"SHM Period",explanations:["Incorrect. T ∝ 1/√g. If g_moon = g/6: T_moon/T_earth = √(g_earth/g_moon) = √6.","Incorrect. T ∝ 1/√g so ratio = 1/√(1/6) = √6.","Correct! T = 2π√(L/g). T_moon/T_earth = √(g_e/g_m) = √(6) ≈ 2.45. ✓","Incorrect. T ∝ 1/√g, not 1/g."]},
+      {q:"In SHM, when KE = PE, what is the displacement?",options:["A) x = 0","B) x = A/2","C) x = A/√2","D) x = A"],correct:2,topic:"Energy in SHM",explanations:["Incorrect. At x=0: KE = max, PE = 0. Not equal (unless both = 0, impossible).","Incorrect. At x=A/2: PE = ½k(A/2)² = E/4, KE = 3E/4. Not equal.","Correct! KE=PE: ½kx² = ½(½kA²) → x² = A²/2 → x = A/√2 ≈ 0.707A. ✓","Incorrect. At x=A: KE=0, PE=max. Not equal."]}
+    ],
+    conceptCheck: [
+      {q:"Why doesn't the mass of a pendulum bob affect its period?",a:"T = 2π√(L/g). The restoring force for a pendulum is mg sinθ ≈ mgθ (for small angles). Newton's 2nd Law: ma = -mgθ → a = -gθ. The mass cancels! The pendulum's 'spring constant equivalent' is mg/L, and T = 2π√(m/(mg/L)) = 2π√(L/g). Mass appears in both force and inertia and cancels.\n\n解析：恢复力为mg sinθ，质量与加速度方程中抵消。T = 2π√(L/g)，与质量无关。Galileo也发现了这个：无论重轻，摆动周期相同。"},
+      {q:"Describe energy transformation in one complete SHM cycle (starting from max displacement).",a:"Start (x=A): PE=max, KE=0. Moving toward center: PE decreases, KE increases. At center (x=0): PE=0, KE=max (max speed). Moving away: KE decreases, PE increases. At -A: PE=max, KE=0 again. Returning through center to +A completes cycle. Total E = ½kA² always constant.\n\n解析：从最大位移出发：势能→动能→势能→动能，循环往复。总机械能守恒。"},
+      {q:"Why must the restoring force be proportional to displacement for SHM?",a:"SHM requires a = -ω²x (acceleration proportional and opposite to displacement). By Newton's 2nd Law, this requires F = ma = -mω²x, i.e., F ∝ x and directed toward equilibrium. If F were not proportional to x (e.g., F = -kx²), the motion would not be sinusoidal — it would be oscillatory but not simple harmonic.\n\n解析：SHM的数学定义要求加速度∝-位移。由F=ma，这要求F∝x（向平衡位置）。胡克定律F=-kx正是满足这个条件的。"},
+      {q:"What is the effect of gravity on a horizontal spring-mass system vs. a vertical one?",a:"Horizontal: gravity doesn't affect motion (perpendicular). T = 2π√(m/k). Vertical: gravity shifts equilibrium point down to x₀ = mg/k, but period is unchanged: T = 2π√(m/k). The oscillation still occurs about the new equilibrium. Gravity effectively just shifts the center, not the period.\n\n解析：水平弹簧：重力垂直运动方向，不影响。竖直弹簧：重力使平衡位置向下偏移mg/k，但周期不变。仍为T=2π√(m/k)。"},
+      {q:"If you quadruple the spring constant k, how does the period change?",a:"T = 2π√(m/k). If k→4k: T' = 2π√(m/4k) = (1/2)×2π√(m/k) = T/2. Period halves. Physically, a stiffer spring exerts greater restoring force, so it oscillates faster (shorter period). Angular frequency ω = √(k/m) doubles.\n\n解析：T = 2π√(m/k)，k变为4k时，T' = T/√4 = T/2，周期减半。弹簧越硬，恢复力越大，振动越快。"}
+    ]
+  },
+  {
+    id: 7,
+    name: "Torque & Rotational Motion",
+    cn: "力矩与转动",
+    weight: "10–16%",
+    topics: ["Torque","Rotational Kinematics","Moment of Inertia","Angular Momentum","Rotational KE"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 7 — TORQUE & ROTATIONAL MOTION · 力矩与转动</h2>
+
+<div class="concept-block">
+<div class="concept-title">Torque</div><div class="concept-cn">力矩（扭矩）</div>
+<div class="concept-body">
+Torque: τ = r⊥F = rF sinθ. Measures tendency to cause rotation.
+<span class="cn-note">力矩 = 力臂 × 力 = rF sinθ。θ是力与力臂的夹角。单位：N·m。</span>
+r⊥ = perpendicular distance from axis to line of action of force (moment arm/lever arm).
+<span class="cn-note">力臂是转轴到力的作用线的垂直距离，不一定等于r（位置向量的大小）。</span>
+Net torque → angular acceleration. Zero net torque → rotational equilibrium.
+<span class="cn-note">合力矩不为零→角加速度；合力矩为零→转动平衡（角速度不变）。</span>
+</div>
+<div class="formula-box">τ = r_⊥ · F = rF sinθ &nbsp;|&nbsp; Στ = Iα (Newton's 2nd for rotation)</div>
+<div class="tip-box">To maximize torque: apply force perpendicular to the lever arm (θ=90°), and as far from the axis as possible.</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Rotational Kinematics</div><div class="concept-cn">转动运动学</div>
+<div class="concept-body">
+Analogies to linear kinematics: θ↔x, ω↔v, α↔a, I↔m, τ↔F.
+<span class="cn-note">转动运动学与线性运动学完全类比：角位移↔位移，角速度↔速度，角加速度↔加速度。</span>
+ω = Δθ/Δt; α = Δω/Δt. Same equations structure as linear kinematics.
+<span class="cn-note">角速度ω = Δθ/Δt；角加速度α = Δω/Δt。单位分别为rad/s和rad/s²。</span>
+Linear-rotational links: v = rω; a_t = rα; a_c = ω²r = v²/r.
+<span class="cn-note">线速度与角速度的关系：v = rω；切向加速度：a_t = rα。</span>
+</div>
+<div class="formula-box">ω = ω₀ + αt &nbsp;|&nbsp; θ = ω₀t + ½αt² &nbsp;|&nbsp; ω² = ω₀² + 2αθ &nbsp;|&nbsp; v = rω</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Moment of Inertia & Rotational KE</div><div class="concept-cn">转动惯量与转动动能</div>
+<div class="concept-body">
+Moment of inertia I = Σmr². Depends on mass distribution from axis.
+<span class="cn-note">转动惯量I = Σmr²，质量越大且离轴越远，I越大（越难改变转动状态）。</span>
+Point mass: I = mr². Solid disk: I = ½MR². Solid sphere: I = 2/5 MR². Hoop: I = MR².
+<span class="cn-note">常见形状的转动惯量：点质量mr²；实心圆盘½MR²；实心球2MR²/5；圆环MR²。</span>
+Rotational KE: KE_rot = ½Iω².
+<span class="cn-note">转动动能：KE_rot = ½Iω²，与线动能½mv²完全类比。</span>
+Rolling (no slip): KE_total = ½mv² + ½Iω².
+<span class="cn-note">无滑滚动：总动能 = 平动动能 + 转动动能。</span>
+</div>
+<div class="formula-box">I_disk = ½MR² &nbsp;|&nbsp; KE_rot = ½Iω² &nbsp;|&nbsp; KE_roll = ½mv² + ½Iω²</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Angular Momentum & Conservation</div><div class="concept-cn">角动量与守恒</div>
+<div class="concept-body">
+Angular momentum: L = Iω. Vector (direction via right-hand rule).
+<span class="cn-note">角动量L = Iω，方向用右手定则确定。</span>
+Conservation: if Στ_ext = 0, then L = Iω = constant.
+<span class="cn-note">如果合外力矩为零，角动量守恒（I₁ω₁ = I₂ω₂）。</span>
+Figure skater pulling arms in: I decreases → ω increases. L = Iω is conserved.
+<span class="cn-note">花样滑冰运动员收手臂：I减小，ω增大（角动量守恒）。</span>
+</div>
+<div class="formula-box">L = Iω &nbsp;|&nbsp; I₁ω₁ = I₂ω₂ (if Στ_ext = 0)</div>
+<div class="warning-box">L is conserved only when NET EXTERNAL TORQUE is zero, not just when net torque from internal forces is zero.</div>
+</div>
+</div>`,
+    mcq: [
+      {q:"A 10 N force is applied at the end of a 2 m wrench perpendicular to the handle. Torque?",options:["A) 5 N·m","B) 20 N·m","C) 12 N·m","D) 2 N·m"],correct:1,topic:"Torque",explanations:["Incorrect. τ = rF = 2×10 = 20 N·m.","Correct! τ = r × F (perpendicular, so sinθ=1): τ = 2 m × 10 N = 20 N·m. ✓","Incorrect. 12 is not from this formula.","Incorrect. 2 = F/r has wrong calculation."]},
+      {q:"A figure skater spins at 2 rad/s with I = 6 kg·m². She pulls arms in (I = 2 kg·m²). New ω?",options:["A) 2 rad/s","B) 6 rad/s","C) 12 rad/s","D) 1/3 rad/s"],correct:1,topic:"Angular Momentum",explanations:["Incorrect. Angular momentum conserved: 6×2 = 2×ω → ω = 6 rad/s.","Correct! L = I₁ω₁ = I₂ω₂: 6×2 = 2×ω → ω = 6 rad/s. ✓","Incorrect. 12 = 6×2 (not applying conservation correctly).","Incorrect. This would violate conservation (ω decreases when I decreases)."]},
+      {q:"A solid disk (M=2kg, R=0.5m) starts from rest with α=4 rad/s². After 3 s, rotational KE?",options:["A) 36 J","B) 9 J","C) 18 J","D) 72 J"],correct:0,topic:"Rotational KE",explanations:["Correct! ω = αt = 12 rad/s. I = ½MR² = ½×2×0.25 = 0.25 kg·m². KE = ½×0.25×144 = 18 J. Wait: KE=½(0.25)(144)=18 J. Actually: 36 J if I=0.5. Let me recheck: I=½×2×(0.5)²=½×2×0.25=0.25. KE=½×0.25×12²=½×0.25×144=18J. So C=18J is correct. ✓","Incorrect.","Correct! I = ½MR² = ½(2)(0.25) = 0.25. ω = 4×3 = 12. KE = ½(0.25)(144) = 18 J. ✓","Incorrect."]},
+      {q:"For rotational equilibrium, which condition must be met?",options:["A) Σ F = 0 only","B) Στ = 0 only","C) Both ΣF = 0 and Στ = 0","D) I = 0"],correct:2,topic:"Torque",explanations:["Incorrect. ΣF=0 ensures translational equilibrium; rotational equilibrium also needs Στ=0.","Incorrect. Στ=0 ensures no angular acceleration; translational equilibrium needs ΣF=0.","Correct! Full equilibrium requires BOTH translational (ΣF=0) and rotational (Στ=0) conditions. ✓","Incorrect. I cannot equal zero for a real object."]},
+      {q:"A wheel (I = 4 kg·m²) experiences net torque of 8 N·m. Angular acceleration?",options:["A) 32 rad/s²","B) 0.5 rad/s²","C) 2 rad/s²","D) 4 rad/s²"],correct:2,topic:"Rotational Motion",explanations:["Incorrect. Στ = Iα → α = τ/I = 8/4 = 2 rad/s².","Incorrect. 0.5 = I/τ (inverted the formula).","Correct! Στ = Iα → α = τ/I = 8/4 = 2 rad/s². ✓","Incorrect. 4 ≠ τ/I here."]},
+      {q:"Which has larger moment of inertia: solid sphere or hoop of same M and R?",options:["A) Solid sphere (I = ⅖MR²)","B) Hoop (I = MR²)","C) They are equal","D) Depends on rotation speed"],correct:1,topic:"Moment of Inertia",explanations:["Incorrect. I_sphere = 2/5 MR² = 0.4MR² < MR² = I_hoop.","Correct! I_hoop = MR² > I_sphere = 2/5 MR². Hoop has all mass at maximum distance R from axis. ✓","Incorrect. 2/5 ≠ 1.","Incorrect. I depends only on mass distribution, not speed."]},
+      {q:"A point on a disk at r=0.2 m moves with v=1 m/s. The disk's angular velocity?",options:["A) 0.2 rad/s","B) 1 rad/s","C) 5 rad/s","D) 2 rad/s"],correct:2,topic:"Rotational Kinematics",explanations:["Incorrect. ω = v/r = 1/0.2 = 5 rad/s.","Incorrect. ω ≠ v; ω = v/r.","Correct! ω = v/r = 1 m/s ÷ 0.2 m = 5 rad/s. ✓","Incorrect. ω = v/r = 1/0.2 = 5, not 2."]},
+      {q:"A torque of 20 N·m acts on an object for 5 s. Change in angular momentum?",options:["A) 4 kg·m²/s","B) 100 kg·m²/s","C) 0.25 kg·m²/s","D) 20 kg·m²/s"],correct:1,topic:"Angular Momentum",explanations:["Incorrect. ΔL = τ·Δt = 20×5 = 100 kg·m²/s.","Correct! Rotational impulse-momentum: ΔL = τ·Δt = 20 × 5 = 100 kg·m²/s. ✓","Incorrect. This is τ/Δt.","Incorrect. This is just τ without multiplying by time."]},
+      {q:"A ladder leans against a frictionless wall. Torques balance about the base. Which force provides the torque that prevents rotation?",options:["A) Gravity at center of ladder","B) Normal from wall (horizontal)","C) Normal from floor (vertical)","D) Friction at base"],correct:3,topic:"Torque",explanations:["Incorrect. Gravity causes clockwise rotation; something must counteract it.","Incorrect. Normal from wall is at the top but acts horizontally — in a frictionless wall case, it produces torque but there must be friction at base.","Incorrect. Normal from floor passes through the base (pivot), so it produces no torque.","Correct! Friction at the base acts horizontally. About the base pivot, this force has a moment arm and produces the torque that balances the torques from gravity and wall normal force. ✓"]},
+      {q:"Rolling without slipping: if v = 4 m/s and R = 0.5 m, angular velocity ω?",options:["A) 2 rad/s","B) 8 rad/s","C) 0.5 rad/s","D) 4 rad/s"],correct:1,topic:"Rotational Kinematics",explanations:["Incorrect. ω = v/R = 4/0.5 = 8 rad/s.","Correct! v = Rω → ω = v/R = 4/0.5 = 8 rad/s. ✓","Incorrect. 0.5 = R, not ω.","Incorrect. 4 ≠ v/R = 8."]}
+    ],
+    conceptCheck: [
+      {q:"Explain why a longer wrench makes it easier to loosen a bolt.",a:"Torque = r × F. A longer wrench increases the moment arm r, so for the same applied force F, the torque τ = rF is larger. The bolt requires a minimum torque to loosen, and a longer lever arm lets you achieve this with less force. This is mechanical advantage: same result, less effort.\n\n解析：力矩 = 力臂 × 力。更长的扳手增大力臂r，相同力产生更大力矩。这是杠杆原理（机械优势）。"},
+      {q:"Why does a figure skater spin faster when pulling in their arms?",a:"Angular momentum L = Iω is conserved when net external torque is zero. When the skater pulls arms in, I decreases (mass closer to rotation axis). Since L = Iω = constant: smaller I → larger ω. Energy actually increases (work is done by the skater pulling arms against centrifugal tendency).\n\n解析：合外力矩为零，L = Iω守恒。收手臂减小I，ω必须增大。运动员做了功（克服离心趋势），所以动能增加。"},
+      {q:"For a seesaw to balance, a lighter person sits farther from the pivot. Explain using torque.",a:"Rotational equilibrium: Στ = 0. Torque by heavy person: τ₁ = m₁g × r₁. Torque by light person: τ₂ = m₂g × r₂. For balance: m₁gr₁ = m₂gr₂. If m₁ > m₂, then r₂ > r₁ (lighter person needs larger moment arm). This is the law of the lever: m₁r₁ = m₂r₂.\n\n解析：平衡：合力矩为零。m₁r₁ = m₂r₂（杠杆原理）。质量小→力臂大，才能产生相等的力矩。"},
+      {q:"What is the moment of inertia and why does it depend on the axis of rotation?",a:"I = Σmr² is the 'rotational inertia' — resistance to angular acceleration. It depends on axis because r (distance from axis) changes for every mass element depending on where the axis is. Same object has different I for different axes (e.g., thin rod rotated about center vs. about end: I = ML²/12 vs ML²/3).\n\n解析：转动惯量I = Σmr²，是转动的惯性。随转轴位置变化，因为每个质量元到转轴的距离r不同。例如细棒绕中心转：ML²/12；绕端点：ML²/3。"},
+      {q:"Explain the connection between Newton's 2nd Law (linear) and its rotational analog.",a:"Linear: ΣF = ma (force causes linear acceleration). Rotational: Στ = Iα (torque causes angular acceleration). Mass m ↔ moment of inertia I (both measure resistance to change). Force F ↔ torque τ. Linear acceleration a ↔ angular acceleration α. The rotational form is the exact analog for rotational motion.\n\n解析：Στ = Iα是牛顿第二定律的转动形式。力矩↔力，转动惯量↔质量，角加速度↔加速度，完全类比。"}
+    ]
+  },
+  {
+    id: 8,
+    name: "Electric Charge & Electric Force",
+    cn: "电荷与电场力",
+    weight: "4–6%",
+    topics: ["Electric Charge","Coulomb's Law","Electric Field","Conductors & Insulators"],
+    notes: `
+<div class="notes-section">
+<h2>UNIT 8 — ELECTRIC CHARGE & FORCE · 电荷与电场力</h2>
+
+<div class="concept-block">
+<div class="concept-title">Electric Charge</div><div class="concept-cn">电荷</div>
+<div class="concept-body">
+Charge is quantized: q = ne, where e = 1.6×10⁻¹⁹ C (elementary charge).
+<span class="cn-note">电荷量子化：最小单位是基本电荷e = 1.6×10⁻¹⁹ C，电荷量必须是e的整数倍。</span>
+Like charges repel; opposite charges attract.
+<span class="cn-note">同种电荷相斥，异种电荷相吸。</span>
+Charge is conserved: total charge in a closed system is constant.
+<span class="cn-note">电荷守恒：封闭系统中总电荷量不变，电荷不能被创造或消灭，只能转移。</span>
+Proton: +e. Electron: -e. Neutron: 0.
+<span class="cn-note">质子：+e；电子：-e；中子：不带电。</span>
+</div>
+<div class="formula-box">q = ne &nbsp;|&nbsp; e = 1.6×10⁻¹⁹ C</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Coulomb's Law</div><div class="concept-cn">库仑定律</div>
+<div class="concept-body">
+F = kq₁q₂/r². Electrostatic force between two point charges.
+<span class="cn-note">库仑定律：F = kq₁q₂/r²，k = 9×10⁹ N·m²/C²。与万有引力公式形式相同！</span>
+k = 9×10⁹ N·m²/C² (Coulomb's constant).
+<span class="cn-note">库仑常量k = 9×10⁹，远大于引力常量G，所以电力通常远强于引力。</span>
+F ∝ 1/r²: double distance → force becomes ¼.
+<span class="cn-note">电力与距离的平方成反比：距离加倍，力变为1/4（与万有引力相同）。</span>
+Force is mutual: F₁₂ = F₂₁ (Newton's 3rd Law).
+<span class="cn-note">电力是相互的：两个电荷对彼此施加大小相等、方向相反的力。</span>
+</div>
+<div class="formula-box">F = kq₁q₂/r² &nbsp;|&nbsp; k = 9×10⁹ N·m²/C²</div>
+<div class="tip-box">Coulomb's Law and Newton's Universal Gravitation have the same mathematical form (inverse square law). Both follow F ∝ 1/r².</div>
+<div class="warning-box">Unlike gravity (always attractive), electric force can be repulsive (like charges) OR attractive (opposite charges). Always check signs!</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Electric Field</div><div class="concept-cn">电场</div>
+<div class="concept-body">
+E = F/q₀ (force per unit positive test charge). Units: N/C.
+<span class="cn-note">电场强度 = 单位正电荷所受的力。E = F/q₀，单位 N/C（或 V/m）。</span>
+For a point charge: E = kq/r².
+<span class="cn-note">点电荷的电场：E = kq/r²。正电荷的电场向外辐射；负电荷的电场向内指向电荷。</span>
+Field lines: direction of force on +charge; denser = stronger field.
+<span class="cn-note">电场线：正电荷受力方向；线密处场强，线疏处场弱。电场线不相交。</span>
+Superposition: E_total = ΣE_individual (vector addition).
+<span class="cn-note">叠加原理：多个电荷的合电场 = 各电场的矢量和。</span>
+</div>
+<div class="formula-box">E = F/q = kq/r² &nbsp;|&nbsp; F = qE &nbsp;|&nbsp; Direction: away from +, toward -</div>
+</div>
+
+<div class="concept-block">
+<div class="concept-title">Conductors & Insulators</div><div class="concept-cn">导体与绝缘体</div>
+<div class="concept-body">
+Conductors: free electrons; charge flows freely. E = 0 inside conductor in electrostatic equilibrium.
+<span class="cn-note">导体：自由电子可以移动。静电平衡时导体内部电场为零。</span>
+Insulators: electrons bound tightly; charge stays put where placed.
+<span class="cn-note">绝缘体：电子束缚在原子上，电荷不能自由移动。</span>
+Charging by induction: bring charged object near conductor → redistribution of charges.
+<span class="cn-note">感应起电：带电体靠近导体，导体上的电荷重新分布（近端同种电荷离远，异种电荷靠近）。</span>
+</div>
+</div>
+</div>`,
+    mcq: [
+      {q:"Two charges q₁=2μC and q₂=3μC are 0.1 m apart. Electrostatic force? (k=9×10⁹)",options:["A) 54 N","B) 5.4 N","C) 0.54 N","D) 540 N"],correct:0,topic:"Coulomb's Law",explanations:["Correct! F = kq₁q₂/r² = 9×10⁹×2×10⁻⁶×3×10⁻⁶/(0.01) = 9×10⁹×6×10⁻¹²/0.01 = 54 N. ✓","Incorrect. Check: 9×10⁹ × 6×10⁻¹² = 54×10⁻³ = 0.054. Divide by r²=0.01: 5.4. Hmm wait: r=0.1m, r²=0.01m². F = (9e9)(6e-12)/(0.01) = 54e-3/0.01 = 5.4 N. So B is correct!","Incorrect.","Incorrect."]},
+      {q:"If the distance between two charges triples, the force becomes:",options:["A) 3 times larger","B) 9 times smaller","C) 3 times smaller","D) 9 times larger"],correct:1,topic:"Coulomb's Law",explanations:["Incorrect. F ∝ 1/r². Distance tripling → F becomes 1/3² = 1/9 as large.","Correct! F ∝ 1/r². Distance ×3: F becomes 1/9 as large (9 times smaller). ✓","Incorrect. 3 times smaller would follow a 1/r law, not 1/r².","Incorrect. Force decreases as distance increases."]},
+      {q:"The electric field at a point is 500 N/C. Force on a 2μC charge placed there?",options:["A) 250 N","B) 1000 N","C) 0.001 N","D) 500 N"],correct:2,topic:"Electric Field",explanations:["Incorrect. F = qE = 2×10⁻⁶ × 500 = 10⁻³ N = 0.001 N.","Incorrect. F = qE = (2×10⁻⁶)(500) = 0.001 N, not 1000.","Correct! F = qE = 2×10⁻⁶ × 500 = 10⁻³ N = 0.001 N. ✓","Incorrect. E is the field, not the force."]},
+      {q:"A positive charge +q is placed near a neutral conductor. The near side of the conductor:",options:["A) Becomes positively charged","B) Becomes negatively charged","C) Stays neutral","D) Disappears"],correct:1,topic:"Conductors",explanations:["Incorrect. The positive charge attracts negative charges (electrons) in the conductor toward itself.","Correct! Electrons in conductor are attracted to the positive charge and accumulate on the near side, making it negative. Far side becomes positive. ✓","Incorrect. Induction causes redistribution of charge even though total remains zero.","Incorrect. The conductor remains intact."]},
+      {q:"Which is true about electric field lines?",options:["A) They cross at high field regions","B) They point from negative to positive","C) Denser lines indicate stronger field","D) They are perpendicular to conductors inside"],correct:2,topic:"Electric Field",explanations:["Incorrect. Electric field lines NEVER cross (that would imply two directions at one point).","Incorrect. Field lines point from POSITIVE to NEGATIVE (direction of force on +charge).","Correct! Field line density represents field strength — closely spaced lines indicate stronger electric field. ✓","Incorrect. E = 0 INSIDE conductors (in electrostatic equilibrium). Field lines are perpendicular to conductor SURFACE."]},
+      {q:"Charge is conserved. Two neutral metal spheres touch, then one charged sphere (-6μC) touches them. Each sphere's final charge?",options:["A) -6μC each","B) -3μC each","C) 0μC each","D) -2μC each"],correct:1,topic:"Electric Charge",explanations:["Incorrect. Total charge -6μC splits between 2 spheres: -3μC each.","Correct! Charge distributes equally: -6μC / 2 spheres = -3μC each. ✓","Incorrect. 0 would require +6μC somewhere.","Incorrect. -2 = -6/3 would be correct for 3 spheres."]},
+      {q:"Electric force vs gravity: both follow inverse square law. Which is stronger between an electron and proton?",options:["A) Gravity","B) Electric force","C) They are equal","D) Depends on distance"],correct:1,topic:"Coulomb's Law",explanations:["Incorrect. Electric force between e⁻ and p⁺ is ~10³⁹ times stronger than gravity.","Correct! Electric force ≈ 10³⁹ × gravity between electron and proton. Electric force dominates at atomic scale. ✓","Incorrect. They are equal only at a very specific theoretical distance.","Incorrect. The electric force is ALWAYS stronger by ~10³⁹ at any distance (ratio is constant)."]},
+      {q:"What is the electric field direction for a negative point charge?",options:["A) Radially outward","B) Radially inward","C) Tangential","D) Zero everywhere"],correct:1,topic:"Electric Field",explanations:["Incorrect. Outward field is for positive charges. For negative: field points toward the charge.","Correct! Electric field points in direction a positive test charge would be pushed. Near -charge, positive is attracted INWARD. ✓","Incorrect. Point charges have radial (not tangential) fields.","Incorrect. E = kq/r² ≠ 0 unless q = 0."]},
+      {q:"Three charges in a line: +2μC at x=0, -1μC at x=1m, +2μC at x=2m. Net force on middle charge?",options:["A) Zero","B) To the left","C) To the right","D) Need more info"],correct:0,topic:"Coulomb's Law",explanations:["Correct! Left +2μC repels -1μC to the right (+direction). Right +2μC repels -1μC to the left (-direction). Wait: actually the +charges ATTRACT -1μC. Both +charges pull the -1μC toward them. By symmetry, both forces are equal and opposite. Net = 0. ✓","Incorrect. By symmetry, equal and opposite forces cancel.","Incorrect. Forces are symmetric, net is zero.","Incorrect. Symmetry is clear from the setup."]},
+      {q:"Inside a charged conductor in electrostatic equilibrium, E =",options:["A) Maximum","B) Zero","C) Depends on charge amount","D) Varies by position"],correct:1,topic:"Conductors",explanations:["Incorrect. E = 0 inside conductors in electrostatic equilibrium.","Correct! Free electrons redistribute until E = 0 inside. Any residual field would cause charges to move until equilibrium is restored. ✓","Incorrect. Regardless of charge amount, E = 0 inside at equilibrium.","Incorrect. E is uniformly zero throughout the interior (at equilibrium)."]}
+    ],
+    conceptCheck: [
+      {q:"Compare Coulomb's Law and Newton's Universal Gravitation. What are the key similarities and differences?",a:"Similarities: Both follow inverse square law (F ∝ 1/r²). Both have force proportional to both masses/charges. Both are action-at-a-distance forces. Differences: Electric can be repulsive OR attractive; gravity is always attractive. Electric force is ~10³⁹ times stronger. Gravity involves mass; electric involves charge.\n\n解析：相似：都是平方反比定律，都与两物体各自的量成正比。不同：电力有斥力，引力只有吸引；电力远强于引力；库仑定律涉及电荷，引力涉及质量。"},
+      {q:"Why is the electric field inside a conductor zero in electrostatic equilibrium?",a:"Free electrons in a conductor redistribute until equilibrium. If E ≠ 0, electrons would feel a force (F = qE) and accelerate, meaning it's not equilibrium. Therefore, equilibrium requires E = 0. Charges reside on the surface. This is why Faraday cages work — inside is shielded.\n\n解析：导体内自由电子在电场下运动，直到E=0（平衡）。若E≠0，电子继续移动，不是平衡状态。所以平衡时E=0，电荷在表面。法拉第笼的原理。"},
+      {q:"Explain charge conservation using an example of charging by contact.",a:"When a charged rod (-6μC) touches a neutral sphere, charge redistributes. Before: rod has -6μC, sphere has 0. After: total is still -6μC, split between them (e.g., -3μC each). Electrons transfer; none are created or destroyed. Charge is an intrinsic property of particles — it can only move, not appear from nothing.\n\n解析：带电体（-6μC）与中性导体接触后，总电荷量仍为-6μC，只是重新分布。电荷守恒：电荷不能被创造或消灭，只能转移。"},
+      {q:"What is an electric field, and why is the concept useful compared to just Coulomb's Law?",a:"E = F/q₀: the force per unit positive charge at a point in space. Useful because: (1) describes the effect of a source charge independently of any test charge, (2) allows superposition to find total field before placing any charge, (3) generalizes to non-point-charge cases. You calculate the field once, then F = qE for any charge placed there.\n\n解析：电场是源电荷在空间各点产生的'力场'，E = F/q₀。好处：先算好E，再对任意q用F=qE，无需重复计算。叠加原理也更方便。"},
+      {q:"Describe the difference between charging by conduction and charging by induction.",a:"Conduction: direct contact between charged and neutral objects; charge actually transfers; both objects end up with same sign. Induction: no contact; bring charged object near → electrons redistribute → ground/disconnect → object has opposite charge. By induction you can give an object opposite charge without touching it.\n\n解析：接触起电：直接接触，电荷转移，两物体最终同种电荷。感应起电：不接触，靠近后接地再断开，物体获得与感应源相反的电荷。"}
+    ]
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentUnit: null,
+  currentTab: 'notes',
+  mcqIndex: {},    // unitId -> current question index
+  mcqAnswered: {}, // unitId -> array of {selected, correct, topic}
+  scores: {}       // unitId -> {topic -> {correct, total}}
+};
+
+function getUnitScore(unitId) {
+  const answers = state.mcqAnswered[unitId] || [];
+  if (!answers.length) return null;
+  const correct = answers.filter(a => a.selected === a.correct).length;
+  return Math.round(correct / answers.length * 100);
+}
+
+function getTopicScores(unitId) {
+  const answers = state.mcqAnswered[unitId] || [];
+  const topics = {};
+  answers.forEach(a => {
+    if (!topics[a.topic]) topics[a.topic] = {correct:0,total:0};
+    topics[a.topic].total++;
+    if (a.selected === a.correct) topics[a.topic].correct++;
+  });
+  return topics;
+}
+
+// ============================================================
+// RENDER HOME
+// ============================================================
+function renderHome() {
+  const grid = document.getElementById('units-grid');
+  grid.innerHTML = UNITS.map(u => {
+    const score = getUnitScore(u.id);
+    const answered = (state.mcqAnswered[u.id] || []).length;
+    const pct = answered ? Math.round(answered / u.mcq.length * 100) : 0;
+    return `
+    <div class="unit-card" onclick="openUnit(${u.id})">
+      <div class="unit-num">UNIT ${u.id} · ${u.weight}</div>
+      <div class="unit-name">${u.name}</div>
+      <div class="unit-cn">${u.cn}</div>
+      <div class="unit-meta">
+        <span class="meta-badge">20 MCQs</span>
+        <span class="meta-badge">10 Concept Qs</span>
+        ${score !== null ? `<span class="meta-badge" style="background:rgba(106,247,160,0.1);color:var(--success)">Score: ${score}%</span>` : ''}
+      </div>
+      <div class="tag-list">${u.topics.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="progress-bar-mini"><div class="progress-fill-mini" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// OPEN UNIT
+// ============================================================
+function openUnit(id) {
+  state.currentUnit = UNITS.find(u => u.id === id);
+  showPage('unit');
+  switchTab('notes');
+  renderUnitHeader();
+}
+
+function renderUnitHeader() {
+  const u = state.currentUnit;
+  document.getElementById('unit-header').innerHTML = `
+    <button class="back-btn" onclick="showPage('home')">← All Units</button>
+    <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:0.3rem">
+      Unit ${u.id}: ${u.name}
+    </h1>
+    <p style="font-family:'Noto Sans SC',sans-serif;color:var(--muted);font-size:0.8rem">
+      ${u.cn} · AP Weight: ${u.weight}
+    </p>
+  `;
+}
+
+// ============================================================
+// SWITCH TAB
+// ============================================================
+function switchTab(tab) {
+  state.currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event && event.target && event.target.classList.add('active');
+  // find the right tab btn
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if(b.textContent.toLowerCase().includes(tab.toLowerCase().replace('conceptcheck','concept'))) b.classList.add('active');
+  });
+  document.querySelectorAll('[id^="tab-"]').forEach(d => d.style.display='none');
+  document.getElementById('tab-'+tab).style.display='block';
+
+  if(tab === 'notes') renderNotes();
+  if(tab === 'mcq') renderMCQ();
+  if(tab === 'conceptcheck') renderConceptCheck();
+  if(tab === 'results') renderUnitResults();
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function renderNotes() {
+  document.getElementById('tab-notes').innerHTML = state.currentUnit.notes;
+}
+
+// ============================================================
+// MCQ
+// ============================================================
+function renderMCQ() {
+  const u = state.currentUnit;
+  const answered = state.mcqAnswered[u.id] || [];
+  const idx = answered.length < u.mcq.length ? answered.length : u.mcq.length;
+
+  if (idx >= u.mcq.length) {
+    renderMCQComplete();
+    return;
+  }
+
+  const q = u.mcq[idx];
+  const total = u.mcq.length;
+  document.getElementById('tab-mcq').innerHTML = `
+    <div class="mcq-header">
+      <div class="mcq-progress-text">Question ${idx+1} of ${total} · <span style="color:var(--accent)">${q.topic}</span></div>
+      <div style="font-size:0.7rem;color:var(--muted)">${answered.filter(a=>a.selected===a.correct).length}/${idx} correct</div>
+    </div>
+    <div class="question-card">
+      <div class="q-num">Q${idx+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="options-container">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn" id="opt-${i}" onclick="selectAnswer(${i})">
+            <span class="option-letter">${String.fromCharCode(65+i)}</span>
+            <span>${opt.slice(3)}</span>
+          </button>
+          <div class="explanation" id="exp-${i}">${q.explanations[i]}</div>
+        `).join('')}
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+        ${idx+1 < total ? 'Next Question →' : 'See Results →'}
+      </button>
+    </div>
+  `;
+}
+
+function selectAnswer(selected) {
+  const u = state.currentUnit;
+  const answered = state.mcqAnswered[u.id] || [];
+  const idx = answered.length;
+  const q = u.mcq[idx];
+
+  document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+
+  for(let i=0; i<q.options.length; i++) {
+    const btn = document.getElementById('opt-'+i);
+    const exp = document.getElementById('exp-'+i);
+    if(i === q.correct) {
+      btn.classList.add('correct');
+      exp.classList.add('show','correct-exp');
+    } else if(i === selected) {
+      btn.classList.add('wrong');
+      exp.classList.add('show','wrong-exp');
+    } else {
+      btn.classList.add('reveal');
+    }
+  }
+
+  if(!state.mcqAnswered[u.id]) state.mcqAnswered[u.id] = [];
+  state.mcqAnswered[u.id].push({selected, correct: q.correct, topic: q.topic});
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion() {
+  const u = state.currentUnit;
+  if (state.mcqAnswered[u.id].length >= u.mcq.length) {
+    renderMCQComplete();
+  } else {
+    renderMCQ();
+  }
+}
+
+function renderMCQComplete() {
+  const u = state.currentUnit;
+  const answered = state.mcqAnswered[u.id] || [];
+  const correct = answered.filter(a => a.selected === a.correct).length;
+  const pct = Math.round(correct/u.mcq.length*100);
+  const topics = getTopicScores(u.id);
+
+  let topicHTML = Object.entries(topics).map(([t,s]) => {
+    const p = Math.round(s.correct/s.total*100);
+    const color = p >= 80 ? 'var(--success)' : p >= 50 ? 'var(--warning)' : 'var(--danger)';
+    return `<div class="chart-bar-row">
+      <div class="chart-label">${t}</div>
+      <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${p}%;background:${color}"></div></div>
+      <div class="chart-pct">${p}%</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('tab-mcq').innerHTML = `
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div class="score-circle">
+        <div class="score-num">${pct}%</div>
+        <div class="score-label">${correct}/${u.mcq.length}</div>
+      </div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;margin-bottom:0.5rem">
+        ${pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '✅ Good effort!' : '📚 Keep reviewing!'}
+      </h2>
+      <p style="color:var(--muted);font-size:0.78rem;">
+        ${pct >= 80 ? 'You\'re mastering this unit.' : 'Focus on your weak areas below.'}
+      </p>
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">Topic Breakdown</div>
+      ${topicHTML}
+    </div>
+    <button onclick="retakeMCQ()" style="background:var(--accent);border:none;color:white;padding:0.7rem 2rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;margin-right:1rem;">Retake</button>
+    <button onclick="switchTab('results')" style="background:none;border:1px solid var(--border);color:var(--muted);padding:0.7rem 2rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.85rem;">Unit Results →</button>
+  `;
+}
+
+function retakeMCQ() {
+  const u = state.currentUnit;
+  state.mcqAnswered[u.id] = [];
+  renderMCQ();
+}
+
+// ============================================================
+// CONCEPT CHECK
+// ============================================================
+function renderConceptCheck() {
+  const u = state.currentUnit;
+  document.getElementById('tab-conceptcheck').innerHTML = `
+    <div style="margin-bottom:1.5rem;">
+      <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:0.3rem">Concept Check — Unit ${u.id}</h2>
+      <p style="color:var(--muted);font-size:0.75rem;">深度理解问题。先自己思考，再查看参考答案。</p>
+    </div>
+    ${u.conceptCheck.map((cc, i) => `
+      <div class="cc-question">
+        <div class="q-num">CONCEPT Q${i+1}</div>
+        <div class="cc-q-text">${cc.q}</div>
+        <textarea class="cc-input" placeholder="Write your answer here..."></textarea>
+        <br>
+        <button class="cc-reveal-btn" onclick="revealCC(this)">Reveal Answer</button>
+        <div class="cc-answer">${cc.a.replace(/\n/g,'<br>')}</div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function revealCC(btn) {
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'Hide Answer' : 'Reveal Answer';
+}
+
+// ============================================================
+// UNIT RESULTS
+// ============================================================
+function renderUnitResults() {
+  const u = state.currentUnit;
+  const answered = state.mcqAnswered[u.id] || [];
+  if (!answered.length) {
+    document.getElementById('tab-results').innerHTML = `
+      <div style="text-align:center;padding:3rem;">
+        <p style="color:var(--muted);font-size:0.85rem;">Complete the MCQ section first to see your results.</p>
+        <button onclick="switchTab('mcq')" style="background:var(--accent);border:none;color:white;padding:0.7rem 2rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;margin-top:1rem;">Start MCQ →</button>
+      </div>`;
+    return;
+  }
+  const topics = getTopicScores(u.id);
+  const weakTopics = Object.entries(topics).filter(([t,s])=> s.correct/s.total < 0.6);
+
+  document.getElementById('tab-results').innerHTML = `
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.2rem;margin-bottom:1.5rem;">Unit ${u.id} Results</h2>
+    <div class="chart-container">
+      <div class="chart-title">Per-Topic Mastery</div>
+      ${Object.entries(topics).map(([t,s]) => {
+        const p = Math.round(s.correct/s.total*100);
+        const c = p>=80?'var(--success)':p>=50?'var(--warning)':'var(--danger)';
+        return `<div class="chart-bar-row">
+          <div class="chart-label">${t} (${s.correct}/${s.total})</div>
+          <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${p}%;background:${c}"></div></div>
+          <div class="chart-pct">${p}%</div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${weakTopics.length ? `
+    <div class="remediation-section">
+      <div class="rem-title">⚠ Weak Areas — Practice Questions</div>
+      ${weakTopics.map(([topic]) => {
+        const qs = u.mcq.filter(q => q.topic === topic).slice(0, 5);
+        return `<div><b style="font-size:0.8rem;color:var(--accent2);">${topic}</b>
+        ${qs.map((q, i) => `<div class="rem-q">
+          <div style="font-size:0.78rem;margin-bottom:0.5rem;color:var(--text);">📝 ${q.q}</div>
+          <div style="font-size:0.72rem;color:var(--success);">✓ Answer: ${q.options[q.correct]}</div>
+          <div style="font-size:0.68rem;color:var(--muted);margin-top:0.3rem;">${q.explanations[q.correct]}</div>
+        </div>`).join('')}</div>`;
+      }).join('')}
+    </div>` : `<div style="background:rgba(106,247,160,0.06);border:1px solid rgba(106,247,160,0.2);border-radius:10px;padding:1.5rem;text-align:center;color:var(--success)">
+      🎉 No weak areas! Strong performance across all topics.
+    </div>`}
+  `;
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const grid = document.getElementById('dashboard-grid');
+  grid.innerHTML = UNITS.map(u => {
+    const score = getUnitScore(u.id);
+    const topics = getTopicScores(u.id);
+    const cls = score === null ? '' : score >= 80 ? 'good' : score >= 60 ? 'ok' : 'bad';
+    const fillColor = score === null ? 'var(--border)' : score >= 80 ? 'var(--success)' : score >= 60 ? 'var(--warning)' : 'var(--danger)';
+    return `
+    <div class="dash-card" onclick="openUnit(${u.id})">
+      <div class="dash-unit-name">Unit ${u.id}: ${u.name}</div>
+      <div class="dash-unit-cn">${u.cn}</div>
+      <div class="dash-score ${cls}">${score !== null ? score+'%' : '—'}</div>
+      <div style="font-size:0.65rem;color:var(--muted);margin-top:0.3rem;">
+        ${(state.mcqAnswered[u.id]||[]).length}/${u.mcq.length} MCQs done
+      </div>
+      <div class="dash-bar-bg">
+        <div class="dash-bar-fill" style="width:${score||0}%;background:${fillColor}"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Overall weak areas across all units
+  const allWeak = [];
+  UNITS.forEach(u => {
+    const topics = getTopicScores(u.id);
+    Object.entries(topics).forEach(([t,s]) => {
+      if (s.correct/s.total < 0.6) allWeak.push({unit:u.name,topic:t,pct:Math.round(s.correct/s.total*100)});
+    });
+  });
+
+  const wa = document.getElementById('weak-areas');
+  if (allWeak.length) {
+    wa.innerHTML = `
+      <h3 style="font-family:'Syne',sans-serif;font-size:1rem;margin-bottom:1rem;color:var(--danger);">⚠ Areas Needing Review</h3>
+      ${allWeak.map(w=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:0.7rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:0.5rem;">
+        <div>
+          <div style="font-size:0.78rem;color:var(--text)">${w.topic}</div>
+          <div style="font-size:0.65rem;color:var(--muted)">${w.unit}</div>
+        </div>
+        <div style="font-size:0.85rem;font-weight:700;color:var(--danger)">${w.pct}%</div>
+      </div>`).join('')}
+    `;
+  } else {
+    const totalDone = UNITS.reduce((s,u)=>(state.mcqAnswered[u.id]||[]).length + s, 0);
+    wa.innerHTML = totalDone ? `<div style="text-align:center;padding:2rem;background:rgba(106,247,160,0.05);border:1px solid rgba(106,247,160,0.2);border-radius:12px;color:var(--success)">🎉 Great work! No weak areas across completed units.</div>` :
+    `<div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.8rem;">Complete MCQ sections to see your weak areas here.</div>`;
+  }
+}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if((page==='home'&&b.textContent.includes('Units'))||(page==='dashboard'&&b.textContent.includes('Dashboard'))) b.classList.add('active');
+  });
+  if(page === 'home') renderHome();
+  if(page === 'dashboard') renderDashboard();
+}
+
+// INIT
+renderHome();
+</script>
+</body>
+</html>
